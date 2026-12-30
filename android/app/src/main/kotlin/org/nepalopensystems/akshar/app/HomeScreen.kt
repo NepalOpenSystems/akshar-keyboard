@@ -28,8 +28,10 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -53,13 +55,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.patrickgold.florisboard.R
+import dev.patrickgold.florisboard.akshar
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
 import dev.patrickgold.jetpref.datastore.model.PreferenceData
 import dev.patrickgold.jetpref.datastore.model.observeAsState
 import kotlinx.coroutines.launch
+import org.nepalopensystems.akshar.voice.Download
 import org.nepalopensystems.akshar.voice.MicrophoneActivity
+import org.nepalopensystems.akshar.voice.VoiceDownload
 
 /** Turning the keyboard on, a place to try it, and the few choices it has. */
 @Composable
@@ -117,6 +123,7 @@ private fun Home(openCredits: () -> Unit) {
                     context.startActivity(Intent(context, MicrophoneActivity::class.java))
                 }
             }
+            Card { BetterVoice(context.akshar().value.voiceDownload) }
             OutlinedTextField(
                 state = rememberTextFieldState(),
                 modifier = Modifier.fillMaxWidth(),
@@ -200,6 +207,50 @@ private fun Step(
                 color = colors.onSurfaceVariant,
             )
         }
+    }
+}
+
+/** Offers the larger speech model, and shows how its download goes. */
+@Composable
+private fun BetterVoice(voice: VoiceDownload) {
+    val now by remember(voice) { voice.watch() }.collectAsStateWithLifecycle(null)
+    val coming = now as? Download.Coming
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(enabled = now != null && now != Download.Ready && now != Download.Checking, role = Role.Button) {
+                when (now) {
+                    is Download.Coming -> voice.cancel()
+                    Download.WaitingForWifi -> voice.start(mobileData = true)
+                    else -> voice.start()
+                }
+            }.padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.akshar__better_voice), style = MaterialTheme.typography.titleMedium)
+            Text(
+                when (now) {
+                    null, Download.Missing -> stringResource(R.string.akshar__better_voice_get)
+                    is Download.Coming -> stringResource(R.string.akshar__better_voice_coming, coming?.percent ?: 0)
+                    Download.WaitingForWifi -> stringResource(R.string.akshar__better_voice_wifi)
+                    Download.Checking -> stringResource(R.string.akshar__better_voice_checking)
+                    Download.Ready -> stringResource(R.string.akshar__better_voice_ready)
+                    Download.Failed -> stringResource(R.string.akshar__better_voice_failed)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (coming != null) {
+                LinearProgressIndicator({ coming.percent / 100f }, Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+        }
+        Icon(
+            if (now == Download.Ready) Icons.Rounded.Check else Icons.Rounded.Download,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

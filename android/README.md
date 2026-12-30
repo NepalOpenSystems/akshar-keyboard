@@ -22,11 +22,12 @@ The second line needs a phone or an emulator, and runs the [typing benchmark](..
 |---|---|
 | `typing` | English letters to Nepali, next words and spelling |
 | `bar` | The row above the keys: languages, suggestions and the microphone |
-| `voice` | Speech to text |
+| `voice` | Speech to text, and the download of its larger model |
 | `app` | The app that turns the keyboard on |
 
 ## Known limits
 
+- The final pass needs almost 400 MB of memory while someone speaks. It was not tried on a phone with little memory.
 - Turning the phone while speaking stops the dictation, and what was said is lost.
 - A word such as `ma` typed apart from its noun stays apart.
 - Two libraries that FlorisBoard uses have no stable release yet: `jetpref` and `compose-tooltip`.

@@ -14,7 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,6 +34,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +57,7 @@ import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.keyboardManager
 import org.florisboard.lib.compose.stringRes
+import org.nepalopensystems.akshar.app.AksharActivity
 import org.nepalopensystems.akshar.bar.BarButton
 import org.nepalopensystems.akshar.bar.Look
 import org.nepalopensystems.akshar.bar.rememberLook
@@ -69,6 +71,7 @@ fun VoicePanel() {
     val keyboard by context.keyboardManager()
     val hearing by akshar.dictation.state.collectAsState()
     val look = rememberLook()
+    val better = remember { akshar.voiceDownload.model() != null }
 
     fun leave() {
         keyboard.activeState.imeUiMode = ImeUiMode.TEXT
@@ -87,7 +90,22 @@ fun VoicePanel() {
 
     Column(Modifier.fillMaxWidth().height(FlorisImeSizing.imeUiHeight())) {
         Row(Modifier.fillMaxWidth().height(FlorisImeSizing.smartbarHeight).padding(horizontal = 6.dp)) {
-            Spacer(Modifier.weight(1f))
+            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+                if (!better) {
+                    BasicText(
+                        stringRes(R.string.akshar__better_voice_offer),
+                        Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .clickable(role = Role.Button) {
+                                leave()
+                                context.startActivity(
+                                    Intent(context, AksharActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                )
+                            }.padding(horizontal = 12.dp, vertical = 8.dp),
+                        style = TextStyle(color = look.accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
+                    )
+                }
+            }
             BarButton(label = stringRes(R.string.akshar__voice_cancel), onClick = ::leave) {
                 Icon(Icons.Rounded.Close, contentDescription = null, tint = look.text)
             }

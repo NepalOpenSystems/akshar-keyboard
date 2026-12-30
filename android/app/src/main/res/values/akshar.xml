@@ -20,7 +20,15 @@
     <string name="akshar__vibrate">Vibrate on key press</string>
     <string name="akshar__sound">Sound on key press</string>
     <string name="akshar__double_space">Two spaces end a sentence</string>
-    <string name="akshar__private">Everything works without the internet.</string>
+    <string name="akshar__private">The internet is used only to download better voice typing, if you want it.</string>
+    <string name="akshar__better_voice">Better voice typing</string>
+    <string name="akshar__better_voice_get">Far fewer wrong words. Download 186 MB once, then it works without the internet.</string>
+    <string name="akshar__better_voice_coming">Downloading: %1$d%%. Tap to stop.</string>
+    <string name="akshar__better_voice_wifi">Waiting for Wi-Fi. Tap to use mobile data instead.</string>
+    <string name="akshar__better_voice_checking">Checking the download</string>
+    <string name="akshar__better_voice_ready">It is on this phone, and works without the internet.</string>
+    <string name="akshar__better_voice_failed">The download did not work. Tap to try again.</string>
+    <string name="akshar__better_voice_offer">Get better voice typing</string>
     <string name="akshar__credits">Credits and licences</string>
     <string name="akshar__back">Back</string>
     <string name="akshar__to_english">Switch to English</string>
@@ -35,5 +43,5 @@
     <string name="akshar__voice_not_allowed">Akshar needs the microphone to hear you. Your voice stays on this phone.</string>
     <string name="akshar__voice_no_microphone">The microphone is not free. Another app may be using it.</string>
     <string name="akshar__voice_nothing_heard">Nothing was heard. Tap to try again.</string>
-    <string name="akshar__credits_text">Akshar is built on FlorisBoard by The FlorisBoard Contributors, under the Apache License 2.0. Akshar has changed it.\n\nPowered by Shrota ASR by Nikit Hamal (https://github.com/NikitHamal/asr), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: converted for phones, and the word list was shortened.\n\nNepali from English letters uses IndicXlit by AI4Bharat, under the MIT License.\n\nSpelling help uses Varnavinyas, under the MIT License or the Apache License 2.0.</string>
+    <string name="akshar__credits_text">Akshar is built on FlorisBoard by The FlorisBoard Contributors, under the Apache License 2.0. Akshar has changed it.\n\nPowered by Shrota ASR by Nikit Hamal (https://github.com/NikitHamal/asr), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: converted for phones, and the word list was shortened.\n\nThe larger speech model is IndicConformer by AI4Bharat, under the MIT License, from files made by OpenVoiceOS. Changes: made smaller for phones.\n\nNepali from English letters uses IndicXlit by AI4Bharat, under the MIT License.\n\nSpelling help uses Varnavinyas, under the MIT License or the Apache License 2.0.</string>
 </resources>

@@ -24,9 +24,21 @@ The times are a Mac's, not a phone's. The iPhone numbers are from a debug build.
 
 ## Speech
 
-Nine recordings with 66 words, from the samples of the speech model's maker: 28 words were wrong on Android. The
-maker's own result for the same recordings, made with the whole recording at hand, has 18 wrong. This is too little to
-say how good it is in general.
+The small model in the app writes the live words. The larger one, a download, hears the whole recording once more and
+writes the final text.
+
+| 96 recordings from the FLEURS `test` set, 1660 words | Small model | Larger model |
+|---|---|---|
+| Wrong words | 34.2% | 21.7% |
+| Wrong letters | 12.7% | 6.7% |
+
+Both use the word list. How far the larger model trusts it was set on 134 recordings from the `dev` set. FLEURS is
+sentences read aloud, mostly from encyclopedias, so everyday speech may come out differently. Recordings with digits
+were left out. A different but accepted spelling counts as wrong. The makers do not say whether FLEURS was in their
+training. This ran on a Mac with the apps' own engine, not on a phone.
+
+Two models of 680 MB, IndicConformer 600M and SraVaani 1.0, did no better on the same recordings without the word list:
+22.7% each, against 22.8% for the 186 MB one.
 
 ## Run it
 

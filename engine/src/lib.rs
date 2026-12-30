@@ -73,6 +73,26 @@ impl Engine {
     pub fn check(&self, text: String) -> Vec<Fix> {
         spelling::check(&text)
     }
+
+    /// The text of a whole recording. `scores` has the larger model's answer to each grid that `prepare` gave, and
+    /// `pieces` is what `recording_pieces.txt` holds. Silence comes after the last piece.
+    pub fn write(&self, scores: Vec<Vec<f32>>, pieces: String) -> String {
+        let mut pieces: Vec<String> = pieces.lines().map(str::to_owned).collect();
+        let silence = pieces.len();
+        pieces.push(String::new());
+        let mut reader = Reader::new(pieces, silence, speech::WHOLE, &self.words);
+        for scores in scores {
+            reader.read(&self.words, &scores);
+        }
+        speech::tidy(&reader.finish(&self.words))
+    }
+}
+
+/// Turns a whole recording, at 16 kHz and from -1 to 1, into grids of 80 bands for the larger speech model. A long
+/// recording is cut where it is quiet.
+#[uniffi::export]
+pub fn prepare(sound: Vec<f32>) -> Vec<Vec<f32>> {
+    speech::prepare(&sound)
 }
 
 /// Follows one stretch of speech. The app runs the model between `hear` and `read`.
@@ -90,7 +110,7 @@ impl Listener {
     pub fn new(engine: Arc<Engine>, norm: &[u8], pieces: String) -> Self {
         let norm = norm.as_chunks().0.iter().map(|bytes| f32::from_le_bytes(*bytes)).collect();
         let pieces = pieces.lines().map(str::to_owned).collect();
-        let reader = Reader::new(pieces, &engine.words);
+        let reader = Reader::new(pieces, 0, speech::LIVE, &engine.words);
         Self { engine, ears: Mutex::new(Ears::new(norm)), reader: Mutex::new(reader) }
     }
 

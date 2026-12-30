@@ -1,5 +1,6 @@
 package org.nepalopensystems.akshar.voice
 
+import ai.onnxruntime.OrtException
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -45,6 +46,7 @@ sealed interface Hearing {
 class Dictation(
     private val context: Context,
     private val engine: Deferred<Engine>,
+    private val download: VoiceDownload,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val microphone = Microphone(context)
@@ -107,11 +109,14 @@ class Dictation(
     private suspend fun listen(stopped: AtomicBoolean): String {
         // The model opens while the microphone is already on.
         val opening = scope.async { Transcriber(context.assets, engine.await()) }
+        val better = scope.async { openBetter() }
+        val sounds = mutableListOf<FloatArray>()
         try {
             var text = ""
             var quiet = 0
             var loudest = 0f
             microphone.listen(stopped).collect { sound ->
+                sounds += sound
                 val heard = opening.await().hear(sound)
                 quiet = if (heard == text) quiet + 1 else 0
                 text = heard
@@ -123,11 +128,37 @@ class Dictation(
             // The model makes up a letter or two when nobody speaks.
             if (loudest < SILENCE) return ""
             hearing.value = Hearing.Finishing(text)
-            return opening.await().finish()
+            val live = opening.await().finish()
+            return writeAgain(better.await(), sounds).ifEmpty { live }
         } finally {
+            better.invokeOnCompletion { problem -> if (problem == null) better.getCompleted()?.close() }
             opening.invokeOnCompletion { problem -> if (problem == null) opening.getCompleted().close() }
         }
     }
+
+    /** The larger model, if it was downloaded. Without it the live words are the final ones. */
+    private suspend fun openBetter(): RecordingModel? {
+        download.settle()
+        val file = download.model() ?: return null
+        return try {
+            RecordingModel(file, context.assets, engine.await())
+        } catch (problem: OrtException) {
+            Log.w("Akshar", "The larger speech model did not open", problem)
+            null
+        }
+    }
+
+    /** Hears the whole recording once more, now that all of it is known. */
+    private fun writeAgain(
+        model: RecordingModel?,
+        sounds: List<FloatArray>,
+    ): String =
+        try {
+            model?.write(sounds.flatMap { it.asList() }).orEmpty()
+        } catch (problem: OrtException) {
+            Log.w("Akshar", "The larger speech model failed", problem)
+            ""
+        }
 
     private fun level(sound: FloatArray): Float {
         var sum = 0f

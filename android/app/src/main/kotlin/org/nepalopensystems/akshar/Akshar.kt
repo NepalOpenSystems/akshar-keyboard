@@ -9,6 +9,7 @@ import kotlinx.coroutines.async
 import org.nepalopensystems.akshar.engine.Engine
 import org.nepalopensystems.akshar.typing.Converter
 import org.nepalopensystems.akshar.voice.Dictation
+import org.nepalopensystems.akshar.voice.VoiceDownload
 
 /** What the keyboard and the app share. Each part opens once, off the main thread, when it is first needed. */
 class Akshar(
@@ -26,7 +27,9 @@ class Akshar(
 
     val converter = scope.async(start = CoroutineStart.LAZY) { Converter(app.assets, threads = 2) }
 
-    val dictation by lazy { Dictation(app, engine) }
+    val voiceDownload by lazy { VoiceDownload(app) }
+
+    val dictation by lazy { Dictation(app, engine, voiceDownload) }
 
     fun warmUp() {
         engine.start()

@@ -78,14 +78,7 @@ fn bands() -> Vec<(usize, Vec<f32>)> {
         700.0 * (10f32.powf(place / 2595.0) - 1.0)
     };
     let band = |i: usize| {
-        let (left, middle, right) = (edge(i), edge(i + 1), edge(i + 2));
-        let weights: Vec<f32> = (0..=WINDOW / 2)
-            .map(|bin| {
-                let hertz = bin as f32 * RATE / WINDOW as f32;
-                let slope = ((hertz - left) / (middle - left)).min((right - hertz) / (right - middle));
-                slope.max(0.0) * 2.0 / (right - left)
-            })
-            .collect();
+        let weights = triangle(edge(i), edge(i + 1), edge(i + 2), WINDOW);
         let first = weights.iter().position(|x| *x > 0.0).unwrap_or(0);
         let last = weights.iter().rposition(|x| *x > 0.0).unwrap_or(0);
         (first, weights[first..=last].to_vec())
@@ -93,12 +86,121 @@ fn bands() -> Vec<(usize, Vec<f32>)> {
     (0..MELS).map(band).collect()
 }
 
+/// A stretch of a recording that the larger model reads in one go, at most and at least.
+const LONGEST: usize = 20 * RATE as usize;
+const SHORTEST: usize = 10 * RATE as usize;
+const FFT: usize = 512;
+
+/// A whole recording to what the larger model hears: a grid for each stretch, one band after the other.
+pub fn prepare(samples: &[f32]) -> Vec<Vec<f32>> {
+    stretches(trim(samples)).into_iter().map(grid).filter(|grid| !grid.is_empty()).collect()
+}
+
+/// Leaves out the silence around the words, because the model makes up letters in it.
+fn trim(samples: &[f32]) -> &[f32] {
+    const PIECE: usize = RATE as usize / 10;
+    let energy: Vec<f32> =
+        samples.chunks(PIECE).map(|x| x.iter().map(|x| x * x).sum::<f32>() / x.len() as f32).collect();
+    // A fiftieth as loud as the loudest moment.
+    let floor = energy.iter().copied().fold(0.0, f32::max) / 2500.0;
+    let Some(first) = energy.iter().position(|x| *x > floor) else { return &[] };
+    let last = energy.iter().rposition(|x| *x > floor).unwrap_or(first);
+    &samples[first.saturating_sub(3) * PIECE..samples.len().min((last + 4) * PIECE)]
+}
+
+/// Cuts a long recording where it is quietest.
+fn stretches(mut samples: &[f32]) -> Vec<&[f32]> {
+    let mut found = Vec::new();
+    while samples.len() > LONGEST {
+        let energy = |at: &usize| samples[*at..*at + RATE as usize / 5].iter().map(|x| x * x).sum::<f32>();
+        let quietest = (SHORTEST..LONGEST - RATE as usize / 5)
+            .step_by(HOP)
+            .min_by(|a, b| energy(a).total_cmp(&energy(b)))
+            .expect("the range is not empty");
+        let (stretch, rest) = samples.split_at(quietest + RATE as usize / 10);
+        found.push(stretch);
+        samples = rest;
+    }
+    found.push(samples);
+    found
+}
+
+/// The same steps as `NeMo`, which trained the model. Each band is compared with itself over the whole stretch.
+fn grid(samples: &[f32]) -> Vec<f32> {
+    let steps = samples.len() / HOP;
+    if steps < 2 {
+        return Vec::new();
+    }
+    let fft = RealFftPlanner::new().plan_fft_forward(FFT);
+    let mut spectrum = fft.make_output_vec();
+    let mut sound = vec![0.0; FFT / 2];
+    sound.push(samples[0]);
+    sound.extend(samples.windows(2).map(|pair| pair[1] - 0.97 * pair[0]));
+    sound.resize(sound.len() + FFT / 2, 0.0);
+    let hann: Vec<f32> =
+        (0..WINDOW).map(|i| 0.5 - 0.5 * (2.0 * PI * i as f32 / (WINDOW - 1) as f32).cos()).collect();
+    let edge = (FFT - WINDOW) / 2;
+    let bands = even_bands();
+    let mut grid = vec![0.0; MELS * steps];
+    for step in 0..steps {
+        let mut frame = vec![0.0; FFT];
+        for (i, weight) in hann.iter().enumerate() {
+            frame[edge + i] = sound[step * HOP + edge + i] * weight;
+        }
+        fft.process(&mut frame, &mut spectrum).expect("the sizes are fixed");
+        for (band, weights) in bands.iter().enumerate() {
+            let energy: f32 = spectrum.iter().zip(weights).map(|(x, w)| x.norm_sqr() * w).sum();
+            grid[band * steps + step] = (energy + 2f32.powi(-24)).ln();
+        }
+    }
+    for band in grid.chunks_exact_mut(steps) {
+        let mean = band.iter().sum::<f32>() / steps as f32;
+        let spread = band.iter().map(|x| (x - mean).powi(2)).sum::<f32>() / (steps - 1) as f32;
+        for x in band {
+            *x = (*x - mean) / (spread.sqrt() + 1e-5);
+        }
+    }
+    grid
+}
+
+/// Bands from 0 to 8000 Hz: evenly spaced up to 1000 Hz, then wider and wider.
+fn even_bands() -> Vec<Vec<f32>> {
+    let step = 6.4f32.ln() / 27.0;
+    let top = 15.0 + 8f32.ln() / step;
+    let edge = |i: usize| {
+        let place = top * i as f32 / (MELS + 1) as f32;
+        if place < 15.0 { place * 200.0 / 3.0 } else { 1000.0 * ((place - 15.0) * step).exp() }
+    };
+    (0..MELS).map(|i| triangle(edge(i), edge(i + 1), edge(i + 2), FFT)).collect()
+}
+
+fn triangle(left: f32, middle: f32, right: f32, window: usize) -> Vec<f32> {
+    (0..=window / 2)
+        .map(|bin| {
+            let hertz = bin as f32 * RATE / window as f32;
+            let slope = ((hertz - left) / (middle - left)).min((right - hertz) / (right - middle));
+            slope.max(0.0) * 2.0 / (right - left)
+        })
+        .collect()
+}
+
 const BEAM: usize = 16;
 const TOP: usize = 12;
 const PRUNE: f32 = -12.0;
-/// How much the word list counts, and what each new word gains, as set by the maker of the speech model.
-const WORDS: f32 = 0.14;
-const NEW_WORD: f32 = 1.4;
+
+/// How far to trust the word list with a model's scores.
+#[derive(Clone, Copy)]
+pub struct Trust {
+    /// How much the word list counts.
+    pub words: f32,
+    /// What each new word gains.
+    pub new_word: f32,
+}
+
+/// As set by the maker of the small model.
+pub const LIVE: Trust = Trust { words: 0.14, new_word: 1.4 };
+/// The best of thirty on the FLEURS `dev` recordings, which are not in any of our results.
+pub const WHOLE: Trust = Trust { words: 0.2, new_word: 1.0 };
 
 #[derive(Clone)]
 struct Path {
@@ -126,11 +228,13 @@ impl Path {
 pub struct Reader {
     pieces: Vec<String>,
     paths: Vec<Path>,
+    silence: usize,
+    trust: Trust,
 }
 
 impl Reader {
-    /// The first piece is silence, and a piece that begins with `▁` begins a word.
-    pub fn new(pieces: Vec<String>, words: &Words) -> Self {
+    /// `silence` is the place of the piece that stands for it. A piece that begins with `▁` begins a word.
+    pub fn new(pieces: Vec<String>, silence: usize, trust: Trust, words: &Words) -> Self {
         let context = Context(Some(words.start), Some(words.start));
         let path = Path {
             done: String::new(),
@@ -139,9 +243,9 @@ impl Reader {
             silent: 0.0,
             voiced: f32::NEG_INFINITY,
             words: 0.0,
-            last: 0,
+            last: silence,
         };
-        Self { pieces, paths: vec![path] }
+        Self { pieces, paths: vec![path], silence, trust }
     }
 
     /// Takes a row of log scores for each step.
@@ -167,7 +271,7 @@ impl Reader {
         for path in &self.paths {
             for piece in &top {
                 let score = scores[*piece];
-                if *piece == 0 {
+                if *piece == self.silence {
                     let at = place(&mut next, path.clone());
                     next[at].silent = add(next[at].silent, path.heard() + score);
                     continue;
@@ -180,7 +284,7 @@ impl Reader {
                 // The same piece twice needs a silence between.
                 let before = if same { path.silent } else { path.heard() };
                 if before > f32::NEG_INFINITY {
-                    let longer = extend(path, &self.pieces[*piece], *piece, words);
+                    let longer = extend(path, &self.pieces[*piece], *piece, words, self.trust);
                     let at = place(&mut next, longer);
                     next[at].voiced = add(next[at].voiced, before + score);
                 }
@@ -199,17 +303,36 @@ impl Reader {
     /// The best reading once the speaker has stopped.
     pub fn finish(&self, words: &Words) -> String {
         let total = |path: &Path| {
-            let ended = end_word(path, words);
-            path.heard() + ended.words + WORDS * words.chance(ended.context, Some(words.stop))
+            let ended = end_word(path, words, self.trust);
+            path.heard() + ended.words + self.trust.words * words.chance(ended.context, Some(words.stop))
         };
         self.paths.iter().max_by(|a, b| total(a).total_cmp(&total(b))).map_or_default(Path::text)
     }
 }
 
-fn extend(path: &Path, piece: &str, id: usize, words: &Words) -> Path {
+/// Takes out signs that cannot stand where the larger model sometimes puts them, such as a second vowel sign.
+pub fn tidy(text: &str) -> String {
+    let vowel = |c: char| matches!(c, '\u{93e}'..='\u{94c}');
+    let mark = |c: char| matches!(c, '\u{901}'..='\u{903}');
+    let mut tidied = String::with_capacity(text.len());
+    let mut last = ' ';
+    for c in text.chars() {
+        let joins = c == '\u{94d}';
+        let after_sign = vowel(last) || mark(last) || last == '\u{94d}';
+        let misplaced =
+            ((vowel(c) || joins) && (after_sign || last == ' ')) || (mark(c) && (mark(last) || last == ' '));
+        if !misplaced {
+            tidied.push(c);
+            last = c;
+        }
+    }
+    tidied
+}
+
+fn extend(path: &Path, piece: &str, id: usize, words: &Words, trust: Trust) -> Path {
     let mut longer = path.clone();
     if let Some(start) = piece.strip_prefix('▁') {
-        longer = end_word(path, words);
+        longer = end_word(path, words, trust);
         start.clone_into(&mut longer.word);
     } else {
         longer.word.push_str(piece);
@@ -218,11 +341,11 @@ fn extend(path: &Path, piece: &str, id: usize, words: &Words) -> Path {
     longer
 }
 
-fn end_word(path: &Path, words: &Words) -> Path {
+fn end_word(path: &Path, words: &Words, trust: Trust) -> Path {
     let mut path = path.clone();
     if !path.word.is_empty() {
         let id = words.id(&path.word);
-        path.words += WORDS * words.chance(path.context, id) + NEW_WORD;
+        path.words += trust.words * words.chance(path.context, id) + trust.new_word;
         path.context = path.context.then(id);
         path.done = path.text();
         path.word.clear();
@@ -233,4 +356,63 @@ fn end_word(path: &Path, words: &Words) -> Path {
 fn add(a: f32, b: f32) -> f32 {
     let (small, large) = if a < b { (a, b) } else { (b, a) };
     if small == f32::NEG_INFINITY { large } else { large + (small - large).exp().ln_1p() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn hum(seconds: f32) -> Vec<f32> {
+        (0..(seconds * RATE) as usize).map(|i| 0.3 * (2.0 * PI * 1000.0 * i as f32 / RATE).sin()).collect()
+    }
+
+    #[test]
+    fn a_hum_is_loudest_in_its_own_band() {
+        let mut sound = vec![0.0; RATE as usize];
+        sound.extend(hum(1.0));
+        let grid = grid(&sound);
+        let steps = grid.len() / MELS;
+        assert_eq!(steps, 200);
+        assert!(grid.iter().all(|x| x.is_finite()));
+        // Band 28 is around 1000 Hz, and the hum begins half way.
+        let band = &grid[28 * steps..29 * steps];
+        assert!(band[150] > 0.5 && band[50] < -0.5);
+    }
+
+    #[test]
+    fn a_long_recording_is_cut_where_it_is_quiet() {
+        let mut sound = hum(14.0);
+        sound.extend(vec![0.0; RATE as usize]);
+        sound.extend(hum(14.0));
+        let cut = stretches(&sound);
+        assert_eq!(cut.len(), 2);
+        assert_eq!(cut[0].len() + cut[1].len(), sound.len());
+        assert!((14 * RATE as usize..15 * RATE as usize).contains(&cut[0].len()));
+    }
+
+    #[test]
+    fn misplaced_signs_go_and_good_words_stay() {
+        assert_eq!(tidy("पेसाापछि महत्त्वाकां्क्षी"), "पेसापछि महत्त्वाकांक्षी");
+        for good in ["पाउँदै हुँ", "दुःख", "श्रीमान् र म", "काठमाडौंमा", "ज्ञान कृपया", "गर्\u{200d}यो"]
+        {
+            assert_eq!(tidy(good), good);
+        }
+    }
+
+    #[test]
+    fn silence_around_the_words_is_left_out() {
+        let mut sound = vec![0.0001; 2 * RATE as usize];
+        sound.extend(hum(1.0));
+        sound.extend(vec![0.0001; 2 * RATE as usize]);
+        let kept = trim(&sound).len() as f32 / RATE;
+        assert!((1.5..1.7).contains(&kept), "{kept}");
+        assert_eq!(trim(&hum(1.0)).len(), RATE as usize);
+    }
+
+    #[test]
+    fn hardly_any_sound_gives_nothing() {
+        assert_eq!(prepare(&[]).len(), 0);
+        assert_eq!(prepare(&[0.1; 200]).len(), 0);
+        assert_eq!(prepare(&vec![0.0; 20 * RATE as usize]).len(), 0);
+    }
 }

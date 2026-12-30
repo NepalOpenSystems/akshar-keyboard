@@ -69,6 +69,9 @@ configure<ApplicationExtension> {
         versionCode = providers.gradleProperty("projectVersionCode").get().toInt()
         versionName = projectVersionName.substringBefore("-")
 
+        // The phones that the shared engine is built for.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "BUILD_COMMIT_HASH", "\"${getGitCommitHash().get()}\"")
@@ -207,6 +210,7 @@ dependencies {
     implementation(libs.litert)
     implementation(libs.mikepenz.aboutlibraries.core)
     implementation(libs.mikepenz.aboutlibraries.compose)
+    implementation(libs.onnxruntime)
     implementation(libs.patrickgold.compose.tooltip)
     implementation(libs.patrickgold.jetpref.datastore.model)
     ksp(libs.patrickgold.jetpref.datastore.model.processor)
@@ -275,7 +279,7 @@ val copyModels = tasks.register<CopyModelsTask>("copyModels") {
     models.from(
         listOf(
             "encoder.tflite", "decoder.tflite", "source.txt", "target.txt", "words.bin",
-            "speech.tflite", "speech_norm.bin", "speech_pieces.txt",
+            "speech.tflite", "speech_norm.bin", "speech_pieces.txt", "recording_pieces.txt",
         ).map { out.file(it) },
     )
 }
