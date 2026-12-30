@@ -12,6 +12,7 @@ struct BeamTests {
 
     @Test func firstStepUsesOnlyTheFirstGuess() {
         var beam = Beam(width: 2)
+        #expect(beam.guesses.map(\.last) == [Beam.end, Beam.end])
         let parents = step(&beam, [[-5, -4, -3, -2, -1], [0, 0, 0, 0, 0]])
         #expect(parents == [0, 0])
         #expect(beam.guesses.map(\.letters) == [[4], [3]])

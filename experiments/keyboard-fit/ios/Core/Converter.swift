@@ -35,10 +35,11 @@ final class Converter {
         target = try lines("target.txt")
 
         func model(_ name: String) throws -> LiteRTModel {
+            let file = resources.appending(path: "\(name).tflite")
             let model = try LiteRTModel(
-                file: resources.appending(path: "\(name).tflite"),
+                file: file,
                 threads: configuration.threads,
-                weightCache: configuration.weightCache ? caches.appending(path: "\(name).xnncache") : nil
+                weightCache: configuration.weightCache ? try WeightCache.file(for: file, in: caches) : nil
             )
             onStage(name)
             return model

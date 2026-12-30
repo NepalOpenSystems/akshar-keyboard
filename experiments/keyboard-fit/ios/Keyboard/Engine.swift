@@ -73,10 +73,11 @@ actor Engine {
     private var caches: URL { .cachesDirectory }
 
     private func cacheExists() -> Bool {
-        configuration.weightCache
-            && ["encoder", "decoder"].allSatisfy {
-                FileManager.default.fileExists(atPath: caches.appending(path: "\($0).xnncache").path)
-            }
+        guard configuration.weightCache, let resources = Bundle.main.resourceURL else { return false }
+        return ["encoder", "decoder"].allSatisfy { name in
+            let file = try? WeightCache.file(for: resources.appending(path: "\(name).tflite"), in: caches)
+            return file.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+        }
     }
 
     private func load(onStage: (String) -> Void = { _ in }) throws -> Converter {

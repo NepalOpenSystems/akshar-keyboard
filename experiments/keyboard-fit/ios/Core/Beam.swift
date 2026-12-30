@@ -1,6 +1,5 @@
 /// The search over guesses, with no model in it.
 struct Beam {
-    static let start: Int32 = 0
     static let padding: Int32 = 1
     static let end: Int32 = 2
     static let unknown: Int32 = 3
@@ -10,8 +9,8 @@ struct Beam {
         var total: Float = 0
         var isFinished = false
 
-        /// The letter the decoder is given next.
-        var last: Int32 { isFinished ? Beam.end : letters.last ?? Beam.start }
+        /// The letter the decoder is given next. The model was trained to start from the end id, not the start id.
+        var last: Int32 { isFinished ? Beam.end : letters.last ?? Beam.end }
     }
 
     private(set) var guesses: [Guess]

@@ -4,6 +4,7 @@ The encoder reads the typed letters once and returns the attention keys and valu
 The decoder then writes one letter at a time and keeps its own keys and values between steps.
 """
 
+import math
 from dataclasses import dataclass
 
 import torch
@@ -13,13 +14,14 @@ from torch.nn import functional as F
 
 @dataclass(frozen=True)
 class Shape:
-    source_letters: int = 64
-    target_letters: int = 800
+    source_letters: int = 54
+    target_letters: int = 806
     width: int = 256
     heads: int = 4
     feed_forward: int = 1024
     layers: int = 6
     longest: int = 64
+    language: int = 43  # the letter id that asks for Nepali
     guesses: int = 4
 
 
@@ -89,6 +91,19 @@ class DecoderLayer(nn.Module):
         return x + self.feed_forward(self.feed_forward_norm(x)), torch.stack([key, value])
 
 
+def waves(shape: Shape) -> Tensor:
+    """The fixed pattern that marks each place, (S, width), as fairseq makes it: its first place is number 2."""
+    half = shape.width // 2
+    rates = torch.exp(torch.arange(half) * -(math.log(10000) / (half - 1)))
+    angles = torch.arange(2, shape.longest + 2)[:, None] * rates
+    return torch.cat([angles.sin(), angles.cos()], dim=1)
+
+
+def after_language(mask: Tensor) -> Tensor:
+    """Makes room for the language, which comes before the typed letters, and drops the last place."""
+    return torch.cat([torch.zeros(1, 1, 1, 1), mask[..., :-1]], dim=-1)
+
+
 class Encoder(nn.Module):
     """Reads the typed letters, once.
 
@@ -98,14 +113,20 @@ class Encoder(nn.Module):
 
     def __init__(self, shape: Shape, decoder: Decoder) -> None:
         super().__init__()
+        self.scale = shape.width**0.5
         self.letters = nn.Embedding(shape.source_letters, shape.width)
-        self.places = nn.Parameter(torch.randn(1, shape.longest, shape.width))
+        self.register_buffer("places", waves(shape)[None], persistent=False)
+        self.register_buffer(
+            "language", torch.tensor([[shape.language]], dtype=torch.int32), persistent=False
+        )
+        self.start_norm = nn.LayerNorm(shape.width)
         self.layers = nn.ModuleList(EncoderLayer(shape) for _ in range(shape.layers))
         self.norm = nn.LayerNorm(shape.width)
         self.cross = nn.ModuleList(layer.cross for layer in decoder.layers)
 
     def forward(self, letters: Tensor, mask: Tensor) -> Tensor:
-        x = self.letters(letters) + self.places
+        letters, mask = torch.cat([self.language, letters[:, :-1]], dim=1), after_language(mask)
+        x = self.start_norm(self.scale * self.letters(letters) + self.places)
         for layer in self.layers:
             x = layer(x, mask)
         x = self.norm(x)
@@ -122,8 +143,10 @@ class Decoder(nn.Module):
 
     def __init__(self, shape: Shape) -> None:
         super().__init__()
+        self.scale = shape.width**0.5
         self.letters = nn.Embedding(shape.target_letters, shape.width)
-        self.places = nn.Embedding(shape.longest, shape.width)
+        self.places = nn.Embedding.from_pretrained(waves(shape))
+        self.start_norm = nn.LayerNorm(shape.width)
         self.layers = nn.ModuleList(DecoderLayer(shape) for _ in range(shape.layers))
         self.norm = nn.LayerNorm(shape.width)
         self.scores = nn.Linear(shape.width, shape.target_letters, bias=False)
@@ -137,7 +160,8 @@ class Decoder(nn.Module):
         past_mask: Tensor,
         cross_mask: Tensor,
     ) -> tuple[Tensor, Tensor]:
-        x = self.letters(letter) + self.places(place)
+        x = self.start_norm(self.scale * self.letters(letter) + self.places(place))
+        cross_mask = after_language(cross_mask)
         kept = []
         for i, layer in enumerate(self.layers):
             x, new = layer(x, past[i], cross[i], past_mask, cross_mask)
