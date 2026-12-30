@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Akshar fit test</string>
+    <string name="field_hint">Type here</string>
+    <string name="open_settings">Open keyboard settings</string>
+    <string name="key_space">space</string>
+    <string name="key_delete">Delete</string>
+    <string name="key_measure">Measure</string>
+    <string name="measuring">Measuring…</string>
+    <string name="failed">Failed: %1$s</string>
+</resources>
