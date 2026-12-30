@@ -1,0 +1,15 @@
+[project]
+name = "keyboard-fit-model"
+version = "0.0.0"
+description = "Makes the stand-in conversion model that the test keyboards load"
+requires-python = ">=3.14,<3.15"
+dependencies = ["ai-edge-litert==2.5.0", "litert-torch==0.12.0", "numpy", "torch==2.16.0"]
+
+[dependency-groups]
+dev = ["pytest==9.*", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110

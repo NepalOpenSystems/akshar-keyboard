@@ -1,0 +1,176 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Measure": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाप्नुहोस्"
+          }
+        }
+      }
+    },
+    "space": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खाली ठाउँ"
+          }
+        }
+      }
+    },
+    "Measuring…": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाप्दै…"
+          }
+        }
+      }
+    },
+    "model was loaded before": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोडेल पहिले नै लोड भएको थियो"
+          }
+        }
+      }
+    },
+    "cache file existed": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्यास फाइल पहिले नै थियो"
+          }
+        }
+      }
+    },
+    "cache file written now": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्यास फाइल अहिले लेखियो"
+          }
+        }
+      }
+    },
+    "Memory MB: now / peak / available": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेमोरी MB: अहिले / सबैभन्दा बढी / बाँकी"
+          }
+        }
+      }
+    },
+    "Before model": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोडेल अघि"
+          }
+        }
+      }
+    },
+    "Encoder ready": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इन्कोडर तयार"
+          }
+        }
+      }
+    },
+    "Decoder ready": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिकोडर तयार"
+          }
+        }
+      }
+    },
+    "First conversion": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहिलो रूपान्तरण"
+          }
+        }
+      }
+    },
+    "All runs": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबै पटकपछि"
+          }
+        }
+      }
+    },
+    "Most after a conversion": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रूपान्तरणपछि सबैभन्दा बढी"
+          }
+        }
+      }
+    },
+    "Open + first conversion": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खोल्न + पहिलो रूपान्तरण"
+          }
+        }
+      }
+    },
+    "Median / 95th percentile": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यिका / ९५औँ प्रतिशतक"
+          }
+        }
+      }
+    },
+    "Word, 8 letters, 50 runs": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शब्द, ८ अक्षर, ५० पटक"
+          }
+        }
+      }
+    },
+    "Sentence, 40 letters, 20 runs": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वाक्य, ४० अक्षर, २० पटक"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

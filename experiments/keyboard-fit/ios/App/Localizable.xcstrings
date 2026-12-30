@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Type here": {
+      "localizations": {
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यहाँ लेख्नुहोस्"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
