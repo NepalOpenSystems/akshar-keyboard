@@ -1,11 +1,12 @@
 # Akshar Keyboard · अक्षर
 
-A Nepali keyboard for Android, with smart autocomplete and grammar correction. _Akshar_ (अक्षर) means "letter".
+A Nepali keyboard for Android and iPhone, with smart autocomplete and grammar correction. _Akshar_ (अक्षर) means
+"letter".
 
 ## Status
 
 Akshar Keyboard is at the research stage. There is no app to install yet. We are comparing keyboard technology and
-language models first, and the way the app is built depends on what we find.
+language models first, and the way the apps are built depends on what we find.
 
 ## Licence
 
