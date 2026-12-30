@@ -1,0 +1,42 @@
+[package]
+name = "akshar-engine"
+version = "0.1.0"
+description = "Nepali typing, next words, spelling and speech text for the Akshar keyboards"
+edition = "2024"
+rust-version = "1.101"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+memmap2 = "0.9.12"
+realfft = "3.5.1"
+uniffi = "0.33.0"
+# The licence is MIT or Apache 2.0, but the source of its word list is not stated. Ask before a release.
+varnavinyas-parikshak = { git = "https://github.com/nepalibhasha/varnavinyas", rev = "a5689d3c8dcca3960d30512524e9773b21044eab" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+
+[lints.clippy]
+all = "deny"
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+needless_pass_by_value = "allow"

@@ -1,0 +1,9 @@
+[bindings.kotlin]
+package_name = "org.nepalopensystems.akshar.engine"
+generate_immutable_records = true
+android = true
+
+[bindings.swift]
+module_name = "AksharEngine"
+ffi_module_name = "AksharEngineFFI"
+experimental_sendable_value_types = true

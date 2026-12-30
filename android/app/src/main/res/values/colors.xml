@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#C2183D</color>
+    <color name="colorPrimaryDark">#93122E</color>
+    <color name="colorAccent">#C2183D</color>
+    <color name="ic_app_icon_background">#C2183D</color>
+    <color name="florisApp_windowBackground">#FFFFFFFF</color>
+</resources>

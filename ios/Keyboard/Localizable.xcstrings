@@ -1,0 +1,171 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Capital letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठुला अक्षर"
+          }
+        }
+      }
+    },
+    "Correct to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सच्याएर %@ बनाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भयो"
+          }
+        }
+      }
+    },
+    "Go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जानुहोस्"
+          }
+        }
+      }
+    },
+    "Letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षरहरू"
+          }
+        }
+      }
+    },
+    "New line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नयाँ लाइन"
+          }
+        }
+      }
+    },
+    "Next keyboard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अर्को किबोर्ड"
+          }
+        }
+      }
+    },
+    "Numbers and signs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्क र चिह्न"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोज्नुहोस्"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पठाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Space" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाली ठाउँ"
+          }
+        }
+      }
+    },
+    "Switch to English" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्ग्रेजीमा जानुहोस्"
+          }
+        }
+      }
+    },
+    "Switch to Nepali" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नेपालीमा जानुहोस्"
+          }
+        }
+      }
+    },
+    "What you said: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तपाईंले भन्नुभएको: %@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

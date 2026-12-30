@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floris_app_name">अक्षर</string>
+    <string name="akshar__name">अक्षर</string>
+    <string name="akshar__about">अङ्ग्रेजी अक्षरले नेपाली टाइप गर्नुहोस्, वा बोल्नुहोस्।</string>
+    <string name="akshar__one">१</string>
+    <string name="akshar__two">२</string>
+    <string name="akshar__three">३</string>
+    <string name="akshar__step_on">अक्षर खोल्नुहोस्</string>
+    <string name="akshar__step_on_why">एन्ड्रोइडले हरेक किबोर्डका लागि चेतावनी देखाउँछ। अक्षरले तपाईंले टाइप गरेको कुरा कतै पठाउँदैन।</string>
+    <string name="akshar__step_choose">अक्षर छान्नुहोस्</string>
+    <string name="akshar__step_choose_why">सबै एपमा यही किबोर्ड देखिनेछ।</string>
+    <string name="akshar__step_voice">बोलेर टाइप गर्न दिनुहोस्</string>
+    <string name="akshar__step_voice_why">तपाईंको आवाज यही फोनमा शब्द बन्छ र कहिल्यै राखिँदैन।</string>
+    <string name="akshar__done">भयो</string>
+    <string name="akshar__try">यहाँ टाइप गरेर हेर्नुहोस्</string>
+    <string name="akshar__try_hint">mero naam लेख्दा मेरो नाम हुन्छ</string>
+    <string name="akshar__number_row">अङ्कको लहर देखाउनुहोस्</string>
+    <string name="akshar__vibrate">अक्षर थिच्दा कम्पन</string>
+    <string name="akshar__sound">अक्षर थिच्दा आवाज</string>
+    <string name="akshar__double_space">दुई पटक खाली ठाउँ थिच्दा वाक्य टुङ्गिन्छ</string>
+    <string name="akshar__private">इन्टरनेट अझ राम्रो बोलेर टाइप डाउनलोड गर्न मात्र चाहिन्छ, त्यो पनि तपाईंले चाहे मात्र।</string>
+    <string name="akshar__better_voice">अझ राम्रो बोलेर टाइप</string>
+    <string name="akshar__better_voice_get">गल्ती धेरै कम हुन्छ। एक पटक १८६ एमबी डाउनलोड गर्नुहोस्, त्यसपछि इन्टरनेटबिनै चल्छ।</string>
+    <string name="akshar__better_voice_coming">डाउनलोड हुँदैछ: %1$d%%। रोक्न थिच्नुहोस्।</string>
+    <string name="akshar__better_voice_wifi">वाइफाइ पर्खँदै छ। मोबाइल डाटा चलाउन थिच्नुहोस्।</string>
+    <string name="akshar__better_voice_checking">डाउनलोड जाँचिँदै छ</string>
+    <string name="akshar__better_voice_ready">यो फोनमै छ र इन्टरनेटबिनै चल्छ।</string>
+    <string name="akshar__better_voice_failed">डाउनलोड भएन। फेरि प्रयास गर्न थिच्नुहोस्।</string>
+    <string name="akshar__better_voice_offer">अझ राम्रो बोलेर टाइप लिनुहोस्</string>
+    <string name="akshar__credits">श्रेय र इजाजतपत्र</string>
+    <string name="akshar__back">पछाडि</string>
+    <string name="akshar__to_english">अङ्ग्रेजीमा जानुहोस्</string>
+    <string name="akshar__to_nepali">नेपालीमा जानुहोस्</string>
+    <string name="akshar__tools">औजारहरू</string>
+    <string name="akshar__voice">बोलेर टाइप गर्नुहोस्</string>
+    <string name="akshar__voice_listening">नेपालीमा बोल्नुहोस्</string>
+    <string name="akshar__voice_done">टुङ्ग्याएर राख्नुहोस्</string>
+    <string name="akshar__voice_again">फेरि बोल्नुहोस्</string>
+    <string name="akshar__voice_cancel">रद्द गर्नुहोस्</string>
+    <string name="akshar__voice_allow">माइक चलाउन दिनुहोस्</string>
+    <string name="akshar__voice_not_allowed">तपाईंको कुरा सुन्न अक्षरलाई माइक चाहिन्छ। आवाज यही फोनमा रहन्छ।</string>
+    <string name="akshar__voice_no_microphone">माइक खाली छैन। अर्को एपले चलाइरहेको हुन सक्छ।</string>
+    <string name="akshar__voice_nothing_heard">केही सुनिएन। फेरि बोल्न थिच्नुहोस्।</string>
+    <string name="akshar__credits_text">अक्षर The FlorisBoard Contributors को FlorisBoard मा आधारित छ (Apache License 2.0)। अक्षरले त्यसलाई बदलेको छ।\n\nबोलेर टाइप गर्ने सुविधा निकित हमालको Shrota ASR (https://github.com/NikitHamal/asr) बाट चल्छ, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)। परिवर्तन: फोनका लागि रूपान्तरण गरियो र शब्दसूची छोट्याइयो।\n\nठूलो आवाज मोडेल AI4Bharat को IndicConformer हो (MIT License), OpenVoiceOS ले बनाएका फाइलबाट। परिवर्तन: फोनका लागि सानो बनाइयो।\n\nअङ्ग्रेजी अक्षरबाट नेपाली बनाउन AI4Bharat को IndicXlit प्रयोग हुन्छ (MIT License)।\n\nहिज्जे सहयोगका लागि Varnavinyas प्रयोग हुन्छ (MIT License वा Apache License 2.0)।</string>
+</resources>

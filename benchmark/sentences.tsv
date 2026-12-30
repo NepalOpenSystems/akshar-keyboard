@@ -1,0 +1,501 @@
+set	topic	typed	meant
+tune	names	mero naam bipana ho	मेरो नाम विपना हो
+tune	names	sita ra gita didi bahini hun	सीता र गीता दिदी बहिनी हुन्
+tune	names	hari dai kathmandu bata aaunubhayo	हरि दाइ काठमाडौँ बाट आउनुभयो
+tune	names	suresh le malai kitab diyo	सुरेश ले मलाई किताब दियो
+tune	names	laxmi didi ko ghar pokhara ma cha	लक्ष्मी दिदी को घर पोखरा मा छ
+tune	names	prakash ra anita ko bihe kahile ho?	प्रकाश र अनिता को बिहे कहिले हो?
+tune	names	krishna sir le ganit padhaunuhunchha	कृष्ण सर ले गणित पढाउनुहुन्छ
+tune	names	bishnu lai phone gara	विष्णु लाई फोन गर
+tune	names	saraswati puja kahile parcha	सरस्वती पूजा कहिले पर्छ
+tune	names	ganesh aja aayena	गणेश आज आएन
+tune	names	rajesh hamro tol ko netaa ho	राजेश हाम्रो टोल को नेता हो
+tune	names	maya le ramro geet gauchhe	माया ले राम्रो गीत गाउँछे
+tune	names	dipak ko chhori doctor bhai	दीपक की छोरी डाक्टर भई
+tune	names	kamala aunty lai mero namaste bhanidinu	कमला आन्टी लाई मेरो नमस्ते भनिदिनू
+tune	places	ma biratnagar ma janmeko hu	म विराटनगर मा जन्मेको हुँ
+tune	places	pokhara dherai sundar sahar ho	पोखरा धेरै सुन्दर सहर हो
+tune	places	chitwan ma gaida herna gayau	चितवन मा गैँडा हेर्न गयौँ
+tune	places	lumbini buddha ko janmasthal ho	लुम्बिनी बुद्ध को जन्मस्थल हो
+tune	places	himal sagarmatha sabai bhanda aglo cha	हिमाल सगरमाथा सबै भन्दा अग्लो छ
+tune	places	bhaktapur ko juju dhau mitho hunchha	भक्तपुर को जुजु धौ मिठो हुन्छ
+tune	places	janakpur ma janaki mandir cha	जनकपुर मा जानकी मन्दिर छ
+tune	places	mustang jana kati din lagcha?	मुस्ताङ जान कति दिन लाग्छ?
+tune	places	butwal bata bus kati baje chutcha	बुटवल बाट बस कति बजे छुट्छ
+tune	places	dharan ko mausam ramro cha	धरान को मौसम राम्रो छ
+tune	places	ilam ko chiya prasiddha cha	इलाम को चिया प्रसिद्ध छ
+tune	places	rara taal nepal ko thulo taal ho	रारा ताल नेपाल को ठूलो ताल हो
+tune	places	patan durbar square herna jau	पाटन दरबार स्क्वायर हेर्न जाऔँ
+tune	places	nepal ma sat pradesh chan	नेपाल मा सात प्रदेश छन्
+tune	numbers	malai 5 kilo chamal dinus	मलाई ५ किलो चामल दिनुस्
+tune	numbers	bus 7 baje aauchha	बस ७ बजे आउँछ
+tune	numbers	yo juta ko 2500 rupaiya parcha	यो जुत्ता को २५०० रुपैयाँ पर्छ
+tune	numbers	mero umer 28 barsa bhayo	मेरो उमेर २८ वर्ष भयो
+tune	numbers	kotha number 12 kata cha?	कोठा नम्बर १२ कता छ?
+tune	numbers	bholi 10 baje meeting cha	भोलि १० बजे मिटिङ छ
+tune	numbers	2 ota roti ra dal deu	२ ओटा रोटी र दाल देऊ
+tune	numbers	bhada mahina ko 15000 ho	भाडा महिना को १५००० हो
+tune	numbers	hami 6 jana thiyau	हामी ६ जना थियौँ
+tune	numbers	pariksha ma 80 percent aayo	परीक्षा मा ८० प्रतिशत आयो
+tune	chat	k cha khabar?	के छ खबर?
+tune	chat	sanchai chu timi ni?	सन्चै छु तिमी नि?
+tune	chat	k gardai chau	के गर्दै छौ
+tune	chat	khana khayau?	खाना खायौ?
+tune	chat	aaja bhetna sakdina	आज भेट्न सक्दिनँ
+tune	chat	ma bato ma chu ekchhin parkha	म बाटो मा छु एकछिन पर्ख
+tune	chat	kina message ko reply nagareko	किन मेसेज को रिप्लाई नगरेको
+tune	chat	ghar pugera phone garchu	घर पुगेर फोन गर्छु
+tune	chat	huncha ni ta bholi bhetaula	हुन्छ नि त भोलि भेटौँला
+tune	chat	kasto ramro photo rahecha	कस्तो राम्रो फोटो रहेछ
+tune	chat	dhanyabad sathi	धन्यवाद साथी
+tune	chat	maaf gara maile birsechu	माफ गर मैले बिर्सेछु
+tune	chat	subha ratri mitho sapana	शुभ रात्री मिठो सपना
+tune	chat	janmadin ko hardik subhakamana	जन्मदिन को हार्दिक शुभकामना
+tune	chat	timi kati baje suteu hijo	तिमी कति बजे सुत्यौ हिजो
+tune	chat	yo kura kasailai nabhana hai	यो कुरा कसैलाई नभन है
+tune	chat	la la pachi kura garaula	ल ल पछि कुरा गरौँला
+tune	chat	malai pani lagera jau na	मलाई पनि लगेर जाऊ न
+tune	chat	kati din bhayo nabheteko	कति दिन भयो नभेटेको
+tune	chat	tyo ta malai thaha thiyena	त्यो त मलाई थाहा थिएन
+tune	office	kripaya yo form bharnuhos	कृपया यो फारम भर्नुहोस्
+tune	office	tapaiko nibedan darta bhayo	तपाईंको निवेदन दर्ता भयो
+tune	office	nagarikta ko pratilipi chahincha	नागरिकता को प्रतिलिपि चाहिन्छ
+tune	office	karyalaya sombar khulchha	कार्यालय सोमबार खुल्छ
+tune	office	sarkar le naya niyam lyayo	सरकार ले नयाँ नियम ल्यायो
+tune	office	baithak bholi samma sthagit bhayo	बैठक भोलि सम्म स्थगित भयो
+tune	office	yo patra pradhanmantri lai pathaieko ho	यो पत्र प्रधानमन्त्री लाई पठाइएको हो
+tune	office	bidyut ko bill tirnu cha	विद्युत् को बिल तिर्नु छ
+tune	office	rahadani banauna kati din lagcha?	राहदानी बनाउन कति दिन लाग्छ?
+tune	office	malai karyalaya ko thegana dinuhos	मलाई कार्यालय को ठेगाना दिनुहोस्
+tune	office	sambidhan le nagarik lai adhikar dincha	संविधान ले नागरिक लाई अधिकार दिन्छ
+tune	office	sthaniya sarkar ko nirnaya aayo	स्थानीय सरकार को निर्णय आयो
+tune	office	nirbachan aayog le miti tokyo	निर्वाचन आयोग ले मिति तोक्यो
+tune	office	hastakshar garna nabirsanuhos	हस्ताक्षर गर्न नबिर्सनुहोस्
+tune	english	mero mobile ko battery sakiyo	मेरो मोबाइल को ब्याट्री सकियो
+tune	english	office ma laptop bigriyo	अफिस मा ल्यापटप बिग्रियो
+tune	english	internet dherai slow cha	इन्टरनेट धेरै स्लो छ
+tune	english	yo video facebook ma share gara	यो भिडियो फेसबुक मा सेयर गर
+tune	english	hospital ma doctor hunuhunna	हस्पिटल मा डाक्टर हुनुहुन्न
+tune	english	ticket online kinna milcha?	टिकट अनलाइन किन्न मिल्छ?
+tune	english	taxi bolau airport jana	ट्याक्सी बोलाऊ एयरपोर्ट जान
+tune	english	computer class kahile suru huncha	कम्प्युटर क्लास कहिले सुरु हुन्छ
+tune	english	password birse k garne?	पासवर्ड बिर्से के गर्ने?
+tune	english	bank ma paisa jamma garna jadai chu	बैंक मा पैसा जम्मा गर्न जाँदै छु
+tune	english	school bus dhilo aayo	स्कुल बस ढिलो आयो
+tune	english	hotel ko room safa thiyena	होटल को रुम सफा थिएन
+tune	english	malai tyo film man paryo	मलाई त्यो फिल्म मन पर्यो
+tune	english	email check garnu bhayo?	इमेल चेक गर्नु भयो?
+tune	english	restaurant ma momo khayau	रेस्टुरेन्ट मा मोमो खायौँ
+tune	english	timro size kati ho	तिम्रो साइज कति हो
+tune	home	bhai bahira kheldai cha	भाइ बाहिर खेल्दै छ
+tune	home	aama le tarkari pakaunu bhayo	आमा ले तरकारी पकाउनु भयो
+tune	home	hajurama birami hunuhunchha	हजुरआमा बिरामी हुनुहुन्छ
+tune	home	dhoka banda gara	ढोका बन्द गर
+tune	home	pani tatau chiya khana man lagyo	पानी तताऊ चिया खान मन लाग्यो
+tune	home	luga dhunu cha aaja	लुगा धुनु छ आज
+tune	home	bachcha haru sutisake	बच्चा हरू सुतिसके
+tune	home	kotha ma batti chaina	कोठा मा बत्ती छैन
+tune	home	biralo le dudh khayo	बिरालो ले दूध खायो
+tune	home	bua bajar januhuncha	बुवा बजार जानुहुन्छ
+tune	home	bhanja ko naam k rakhyau	भान्जा को नाम के राख्यौ
+tune	home	jhyal kholidinus na garmi bhayo	झ्याल खोलिदिनुस् न गर्मी भयो
+tune	home	sasu sasura gaun ma basnuhuncha	सासू ससुरा गाउँ मा बस्नुहुन्छ
+tune	home	kukur le bhukera sutna diyena	कुकुर ले भुकेर सुत्न दिएन
+tune	food	dal bhat tarkari mitho thiyo	दाल भात तरकारी मिठो थियो
+tune	food	malai piro man pardaina	मलाई पिरो मन पर्दैन
+tune	food	gundruk ko jhol khanu	गुन्द्रुक को झोल खानू
+tune	food	sel roti dashain ma pakaincha	सेल रोटी दसैँ मा पकाइन्छ
+tune	food	nun ali kam bhayo	नुन अलि कम भयो
+tune	food	aap ra kera kati ho?	आँप र केरा कति हो?
+tune	food	chiya ma chini nahalnu	चिया मा चिनी नहाल्नू
+tune	food	masu ra bhat deu na	मासु र भात देऊ न
+tune	food	bihana chiura dahi khaye	बिहान चिउरा दही खाएँ
+tune	food	yo tarkari ma dherai masala cha	यो तरकारी मा धेरै मसला छ
+tune	travel	bato bigreko le dhilo bhayo	बाटो बिग्रेको ले ढिलो भयो
+tune	travel	gadi kaha rokne?	गाडी कहाँ रोक्ने?
+tune	travel	daya mod ani sidha januhos	दायाँ मोड अनि सिधा जानुहोस्
+tune	travel	hawaijahaj ko bhada mahango cha	हवाईजहाज को भाडा महँगो छ
+tune	travel	pahiro gayera bato banda cha	पहिरो गएर बाटो बन्द छ
+tune	travel	hami paidal hidera pugyau	हामी पैदल हिँडेर पुग्यौँ
+tune	travel	jhola gadi ma chutyo	झोला गाडी मा छुट्यो
+tune	travel	yaha bata kati tadha cha?	यहाँ बाट कति टाढा छ?
+tune	travel	bas bisauni nera parkhanu	बस बिसौनी नेर पर्खनू
+tune	travel	himal herna aeka paryatak	हिमाल हेर्न आएका पर्यटक
+tune	health	malai jwaro aayo	मलाई ज्वरो आयो
+tune	health	tauko dukheko tin din bhayo	टाउको दुखेको तीन दिन भयो
+tune	health	ausadhi khana khayepachi khanu	औषधि खाना खाएपछि खानू
+tune	health	swasthya chauki kata cha	स्वास्थ्य चौकी कता छ
+tune	health	pet dukhyo hijo rati	पेट दुख्यो हिजो राति
+tune	health	ragat jachna januparyo	रगत जाँच्न जानुपर्‍यो
+tune	health	dherai pani piunuhos	धेरै पानी पिउनुहोस्
+tune	health	khutta bhachiyera hidna sakina	खुट्टा भाँचिएर हिँड्न सकिनँ
+tune	health	chinta nagara niko huncha	चिन्ता नगर निको हुन्छ
+tune	health	dant dukhera ratbhari nidaina	दाँत दुखेर रातभरि निदाइनँ
+tune	weather	aaja jhari parcha hola	आज झरी पर्छ होला
+tune	weather	jado le haat kathyangriyo	जाडो ले हात कठ्याङ्ग्रियो
+tune	weather	barkha ma nadi badhcha	बर्खा मा नदी बढ्छ
+tune	weather	akash ma badal chayo	आकाश मा बादल छायो
+tune	weather	hawa huri le rukh dhalyo	हावा हुरी ले रुख ढाल्यो
+tune	weather	gham lagyo luga sukau	घाम लाग्यो लुगा सुकाऊ
+tune	weather	pahadma hiu paryo	पहाडमा हिउँ पर्यो
+tune	school	vidyarthi haru pariksha dindai chan	विद्यार्थी हरू परीक्षा दिँदै छन्
+tune	school	malai nepali bhasa man parcha	मलाई नेपाली भाषा मन पर्छ
+tune	school	shikshak le grihakarya dinubhayo	शिक्षक ले गृहकार्य दिनुभयो
+tune	school	pustakalaya ma chup lagnu	पुस्तकालय मा चुप लाग्नू
+tune	school	bishwabidyalaya ko bharna khulyo	विश्वविद्यालय को भर्ना खुल्यो
+tune	school	chhuti kahile dekhi suru huncha	छुट्टी कहिले देखि सुरु हुन्छ
+tune	school	kaksha ma pahilo bhayeko ma khusi chu	कक्षा मा पहिलो भएको मा खुसी छु
+tune	school	yo prasna garo cha	यो प्रश्न गाह्रो छ
+tune	school	akshar ramro lekha	अक्षर राम्रो लेख
+tune	school	gyan nai sabai bhanda thulo dhan ho	ज्ञान नै सबै भन्दा ठूलो धन हो
+tune	feelings	timi bina ghar sunsan cha	तिमी बिना घर सुनसान छ
+tune	feelings	malai eklo mahasus bhairahecha	मलाई एक्लो महसुस भइरहेछ
+tune	feelings	usko kura sunera ris uthyo	उसको कुरा सुनेर रिस उठ्यो
+tune	feelings	ma sarhai khusi chu	म साह्रै खुसी छु
+tune	feelings	kina ruyeko timi	किन रोएको तिमी
+tune	feelings	malai dar lagyo adhyaro ma	मलाई डर लाग्यो अँध्यारो मा
+tune	feelings	timro yaad aauchha	तिम्रो याद आउँछ
+tune	feelings	biswas gara sabai thik huncha	विश्वास गर सबै ठिक हुन्छ
+tune	feelings	laj lagera bolna sakina	लाज लागेर बोल्न सकिनँ
+tune	feelings	man dukhnu swabhabik ho	मन दुख्नु स्वाभाविक हो
+tune	culture	dashain ma tika lagauna aau	दसैँ मा टीका लगाउन आऊ
+tune	culture	tihar ma deusi bhailo khelcha	तिहार मा देउसी भैलो खेल्छ
+tune	culture	teej ma didi haru nachnuhuncha	तीज मा दिदी हरू नाच्नुहुन्छ
+tune	culture	holi khelera rangai rang bhayau	होली खेलेर रङ्गै रङ्ग भयौँ
+tune	culture	chhath parba tarai ma manaincha	छठ पर्व तराई मा मनाइन्छ
+tune	culture	naya barsa ko subhakamana	नयाँ वर्ष को शुभकामना
+tune	culture	purano mandir ko marmat hudaicha	पुरानो मन्दिर को मर्मत हुँदैछ
+tune	culture	sanskriti hamro pahichan ho	संस्कृति हाम्रो पहिचान हो
+tune	farming	khet ma dhan ropne bela bhayo	खेत मा धान रोप्ने बेला भयो
+tune	farming	gai le ghas khadai cha	गाई ले घाँस खाँदै छ
+tune	farming	makai bhachna jane	मकै भाँच्न जाने
+tune	farming	kisan le mal payenan	किसान ले मल पाएनन्
+tune	farming	bakhra harayo jangal ma	बाख्रा हरायो जङ्गल मा
+tune	farming	bari ma saag umriyo	बारी मा साग उम्रियो
+tune	farming	kuwa ko pani sukyo	कुवा को पानी सुक्यो
+tune	news	bhukampa le ghar bhatkiyo	भूकम्प ले घर भत्कियो
+tune	news	durghatana ma dui janako mrityu	दुर्घटना मा दुई जनाको मृत्यु
+tune	news	petrol ko mulya badhyo	पेट्रोल को मूल्य बढ्यो
+tune	news	nepal le khel jityo	नेपाल ले खेल जित्यो
+tune	news	arthabyabastha sudhar hudai cha	अर्थव्यवस्था सुधार हुँदै छ
+tune	news	prahari le chor samatyo	प्रहरी ले चोर समात्यो
+tune	news	yuba haru bidesh gairaheka chan	युवा हरू विदेश गइरहेका छन्
+tune	news	loktantra ma janata mukhya hun	लोकतन्त्र मा जनता मुख्य हुन्
+tune	saying	haatti aayo haatti aayo phussa	हात्ती आयो हात्ती आयो फुस्स
+tune	saying	nachna najanne agan tedho	नाच्न नजान्ने आँगन टेढो
+tune	saying	bhir bata khasne goru lai ram ram	भीर बाट खस्ने गोरु लाई राम राम
+tune	saying	dhunga khojda deuta milyo	ढुङ्गा खोज्दा देउता मिल्यो
+tune	saying	jasle maha kadhcha usle haat chatcha	जसले मह काढ्छ उसले हात चाट्छ
+tune	saying	thopa thopa le samudra bharincha	थोपा थोपा ले समुद्र भरिन्छ
+tune	sport	bholi football khelna aau	भोलि फुटबल खेल्न आऊ
+tune	sport	cricket team le ramro khelyo	क्रिकेट टिम ले राम्रो खेल्यो
+tune	sport	hamro team le duita goal garyo	हाम्रो टिम ले दुइटा गोल गर्यो
+tune	sport	dhilo daudera pugina	ढिलो दौडेर पुगिनँ
+tune	long	antarrastriya bimansthal ma bhid thiyo	अन्तर्राष्ट्रिय विमानस्थल मा भिड थियो
+tune	long	uniharule sahayog gariraheka thiye	उनीहरूले सहयोग गरिरहेका थिए
+tune	long	hamile batabaran jogaunuparcha	हामीले वातावरण जोगाउनुपर्छ
+tune	long	gharbeti lai bhada tirnuparne thiyo	घरबेटी लाई भाडा तिर्नुपर्ने थियो
+tune	long	usle malai kurairakhyo dui ghanta	उसले मलाई कुराइराख्यो दुई घण्टा
+tune	long	prabidhi le jiban sajilo banaeko cha	प्रविधि ले जीवन सजिलो बनाएको छ
+tune	long	bidyarthiharu ko andolan sakiyo	विद्यार्थीहरू को आन्दोलन सकियो
+tune	long	swayamsewak haru lai dhanyabad dinchu	स्वयंसेवक हरू लाई धन्यवाद दिन्छु
+test	family	mero bhai aaja school gayena	मेरो भाइ आज स्कुल गएन
+test	family	buwa bholi gaun januhunchha	बुवा भोलि गाउँ जानुहुन्छ
+test	family	didiko bihe arko mahina ho.	दिदीको बिहे अर्को महिना हो।
+test	family	hajuraamalai ghunda dukhchha re	हजुरआमालाई घुँडा दुख्छ रे
+test	family	timro dai kaha kaam garnuhunchha?	तिम्रो दाइ कहाँ काम गर्नुहुन्छ?
+test	family	hamro gharma pahuna aaunubhayeko cha	हाम्रो घरमा पाहुना आउनुभएको छ
+test	family	kaka kaki Pokharama basnuhunchha	काका काकी पोखरामा बस्नुहुन्छ
+test	family	sani bahinilai maile katha sunaye	सानी बहिनीलाई मैले कथा सुनाएँ
+test	family	mamaghar jana kasto man lagyo	मामाघर जान कस्तो मन लाग्यो
+test	family	chhorile aaja pahilo patak aama bhani	छोरीले आज पहिलो पटक आमा भनी
+test	family	baje sadhai bihan chadai uthnuhunchha	बाजे सधैँ बिहान चाँडै उठ्नुहुन्छ
+test	family	kanchha, ta kaha jadai chhas?	कान्छा, तँ कहाँ जाँदै छस्?
+test	family	timi aafna babuaamako kura suna	तिमी आफ्ना बाबुआमाको कुरा सुन
+test	family	ta kina daisanga risayeko?	तँ किन दाइसँग रिसाएको?
+test	family	hami sabai jana sangai khana khanchhau	हामी सबै जना सँगै खाना खान्छौँ
+test	family	fupu americabata hijo aaunubhayo	फुपू अमेरिकाबाट हिजो आउनुभयो
+test	family	usko chhoro ekdam chakchake xa	उसको छोरो एकदम चकचके छ
+test	family	buhari maita gayeki chhin	बुहारी माइत गएकी छिन्
+test	family	hajurbuwale malai dherai maya garnuhunthyo	हजुरबुवाले मलाई धेरै माया गर्नुहुन्थ्यो
+test	family	tapaiko pariwarma kati jana hunuhunchha?	तपाईंको परिवारमा कति जना हुनुहुन्छ?
+test	food	aaja belukako khana ke pakaune?	आज बेलुकाको खाना के पकाउने?
+test	food	malai dal bhat tarkari nai man parcha	मलाई दाल भात तरकारी नै मन पर्छ
+test	food	ek cup chiya khane ho?	एक कप चिया खाने हो?
+test	food	tarkarima nun ali badhi bhayo	तरकारीमा नुन अलि बढी भयो
+test	food	aamale pakayeko sel roti kasto mitho	आमाले पकाएको सेल रोटी कस्तो मिठो
+test	food	bhok lagyo, kehi khane kura cha?	भोक लाग्यो, केही खाने कुरा छ?
+test	food	ma masu khadina, shakahari hu	म मासु खाँदिनँ, शाकाहारी हुँ
+test	food	pani umalera matra piunuhos	पानी उमालेर मात्र पिउनुहोस्
+test	food	yo achar dherai piro rahechha	यो अचार धेरै पिरो रहेछ
+test	food	bihan khajama chiura ra dahi khaye	बिहान खाजामा चिउरा र दही खाएँ
+test	food	timile gundrukko jhol khayeko chhau?	तिमीले गुन्द्रुकको झोल खाएको छौ?
+test	food	hotelko khanabhanda gharko khana ramro	होटलको खानाभन्दा घरको खाना राम्रो
+test	food	doodh tatayera chini halideu	दूध तताएर चिनी हालिदेऊ
+test	food	taile khana khais ki khainas?	तैँले खाना खाइस् कि खाइनस्?
+test	food	bhat pakisakyo, khana aau	भात पाकिसक्यो, खान आऊ
+test	food	dherai guliyo khanu hudaina.	धेरै गुलियो खानु हुँदैन।
+test	food	jumlako syau ekdam rasilo hunchha	जुम्लाको स्याउ एकदम रसिलो हुन्छ
+test	food	maile aaja aafai kheer pakaye	मैले आज आफैँ खिर पकाएँ
+test	food	khana khayera matra jau hai	खाना खाएर मात्र जाऊ है
+test	food	pahadtira dhido dherai khainchha	पहाडतिर ढिँडो धेरै खाइन्छ
+test	travel	Kathmandubata Pokhara jana kati ghanta lagchha?	काठमाडौँबाट पोखरा जान कति घण्टा लाग्छ?
+test	travel	bus kati baje chhutchha?	बस कति बजे छुट्छ?
+test	travel	batoma dherai jam thiyo	बाटोमा धेरै जाम थियो
+test	travel	hami mustang ghumna jadai chhau	हामी मुस्ताङ घुम्न जाँदै छौँ
+test	travel	ticket kati parchha dai?	टिकट कति पर्छ दाइ?
+test	travel	ma airportsamma taxima janchhu	म एयरपोर्टसम्म ट्याक्सीमा जान्छु
+test	travel	pahirole bato banda cha re	पहिरोले बाटो बन्द छ रे
+test	travel	tapai lumbini kahile pugnuhunchha?	तपाईं लुम्बिनी कहिले पुग्नुहुन्छ?
+test	travel	yo bato chitwantira janchha?	यो बाटो चितवनतिर जान्छ?
+test	travel	himal dekhera man nai ananda bhayo	हिमाल देखेर मन नै आनन्द भयो
+test	travel	hijo ratiko busma nidra nai lagena	हिजो रातिको बसमा निद्रा नै लागेन
+test	travel	passport banauna kati din lagla?	पासपोर्ट बनाउन कति दिन लाग्ला?
+test	travel	trek jada nyano luga bokna nabirsa	ट्रेक जाँदा न्यानो लुगा बोक्न नबिर्स
+test	travel	plane 2 ghanta dhilo udyo	प्लेन २ घण्टा ढिलो उड्यो
+test	travel	yahabata buspark kati tadha chha?	यहाँबाट बसपार्क कति टाढा छ?
+test	travel	ma kahilyai rara tal pugeko chhaina	म कहिल्यै रारा ताल पुगेको छैन
+test	travel	gadi bistarai chalaunus hai	गाडी बिस्तारै चलाउनुस् है
+test	travel	sima par garna parichayapatra chahinchha.	सीमा पार गर्न परिचयपत्र चाहिन्छ।
+test	travel	hami bihanai nagarkotbata suryodaya herna gayau	हामी बिहानै नगरकोटबाट सूर्योदय हेर्न गयौँ
+test	travel	microma seat paina, ubhiyera aaye	माइक्रोमा सिट पाइनँ, उभिएर आएँ
+test	work	aaja officema dherai kaam cha	आज अफिसमा धेरै काम छ
+test	work	meeting 3 baje suru hunchha	मिटिङ ३ बजे सुरु हुन्छ
+test	work	sirle report bholisamma magnubhayeko chha	सरले रिपोर्ट भोलिसम्म माग्नुभएको छ
+test	work	talab ahilesamma aayeko xaina	तलब अहिलेसम्म आएको छैन
+test	work	Ma bholi bida linchhu.	म भोलि बिदा लिन्छु।
+test	work	naya jagir kasto chaldai chha?	नयाँ जागिर कस्तो चल्दै छ?
+test	work	usle hijo rajinama diyo	उसले हिजो राजीनामा दियो
+test	work	hamro companyma 50 jana karmachari chhan	हाम्रो कम्पनीमा ५० जना कर्मचारी छन्
+test	work	antarwartako lagi kahile bolaunuhunchha?	अन्तर्वार्ताको लागि कहिले बोलाउनुहुन्छ?
+test	work	kaam nasaki ghar jana paidaina	काम नसकी घर जान पाइँदैन
+test	work	hakim aaja risayeko jasto chha	हाकिम आज रिसाएको जस्तो छ
+test	work	timile email pathayau ki pathayenau?	तिमीले इमेल पठायौ कि पठाएनौ?
+test	work	bideshma kam garna sajilo chhaina	विदेशमा काम गर्न सजिलो छैन
+test	work	yo projectko deadline arko hapta ho	यो प्रोजेक्टको डेडलाइन अर्को हप्ता हो
+test	work	ma bihan 9 bajedekhi beluka 5 bajesamma kaam garchu	म बिहान ९ बजेदेखि बेलुका ५ बजेसम्म काम गर्छु
+test	work	byapar ahile ali manda chha	व्यापार अहिले अलि मन्द छ
+test	work	karyalaya aaitabar pani khulchha?	कार्यालय आइतबार पनि खुल्छ?
+test	work	yo kaam eklai garera sakidaina	यो काम एक्लै गरेर सकिँदैन
+test	work	usko badhuwa bhayechha, badhai dinuparchha	उसको बढुवा भएछ, बधाई दिनुपर्छ
+test	work	anubhav bina jagir pauna garo chha	अनुभव बिना जागिर पाउन गाह्रो छ
+test	school	bholi ganitko pariksha chha	भोलि गणितको परीक्षा छ
+test	school	timile grihakarya sakyau?	तिमीले गृहकार्य सक्यौ?
+test	school	sir aaja kakshama aaunubhayena	सर आज कक्षामा आउनुभएन
+test	school	ma tribhuvan vishwavidyalayama padhchhu	म त्रिभुवन विश्वविद्यालयमा पढ्छु
+test	school	bahinile yaspali ramro grade lyai	बहिनीले यसपालि राम्रो ग्रेड ल्याई
+test	school	pustakalaya kati baje banda hunchha?	पुस्तकालय कति बजे बन्द हुन्छ?
+test	school	malai angrejibhanda nepali sajilo lagchha	मलाई अङ्ग्रेजीभन्दा नेपाली सजिलो लाग्छ
+test	school	kitab kapi jholama rakha	किताब कापी झोलामा राख
+test	school	bidyarthiharu maidanma kheldai chhan	विद्यार्थीहरू मैदानमा खेल्दै छन्
+test	school	guruaamale hamilai kabita sikaunubhayo	गुरुआमाले हामीलाई कविता सिकाउनुभयो
+test	school	natija kahile aauchha hola?	नतिजा कहिले आउँछ होला?
+test	school	ma ta fail hunchhu jasto lagcha	म त फेल हुन्छु जस्तो लाग्छ
+test	school	collegeko shulka tirna banki chha	कलेजको शुल्क तिर्न बाँकी छ
+test	school	timi kun kakshama padhchhau?	तिमी कुन कक्षामा पढ्छौ?
+test	school	bigyanko prayog garna ramailo hunchha	विज्ञानको प्रयोग गर्न रमाइलो हुन्छ
+test	school	usle chhatrabritti payera bidesh padhna gayo	उसले छात्रवृत्ति पाएर विदेश पढ्न गयो
+test	school	dhyan diyera padha, natra bujhdainau	ध्यान दिएर पढ, नत्र बुझ्दैनौ
+test	school	hamro schoolma naya computer lab banyo	हाम्रो स्कुलमा नयाँ कम्प्युटर ल्याब बन्यो
+test	school	shikshakle sodheko prashnako uttar aayena	शिक्षकले सोधेको प्रश्नको उत्तर आएन
+test	school	vailai akshar chinauna gahro bhayo	भाइलाई अक्षर चिनाउन गाह्रो भयो
+test	health	malai hijodekhi jwaro aayeko chha	मलाई हिजोदेखि ज्वरो आएको छ
+test	health	tauko dukhera kehi garna sakina	टाउको दुखेर केही गर्न सकिनँ
+test	health	doctorle ke bhannubhayo?	डाक्टरले के भन्नुभयो?
+test	health	okhati khana nabirsanuhola	ओखती खान नबिर्सनुहोला
+test	health	swasthya nai sabaibhanda thulo dhan ho.	स्वास्थ्य नै सबैभन्दा ठुलो धन हो।
+test	health	kakilai aspatalma bharna gareko chha	काकीलाई अस्पतालमा भर्ना गरेको छ
+test	health	dherai chiso nakhau, ghanti dukhchha	धेरै चिसो नखाऊ, घाँटी दुख्छ
+test	health	mero pet bihandekhi dukhiraheko cha	मेरो पेट बिहानदेखि दुखिरहेको छ
+test	health	ragat jachauna kati paisa lagchha?	रगत जँचाउन कति पैसा लाग्छ?
+test	health	daat dukheko 3 din bhayo	दाँत दुखेको ३ दिन भयो
+test	health	aaram garnus, chadai niko hunuhunchha	आराम गर्नुस्, चाँडै निको हुनुहुन्छ
+test	health	bachchalai khop lagauna lanuparchha	बच्चालाई खोप लगाउन लानुपर्छ
+test	health	usko khutta bhachiyechha	उसको खुट्टा भाँचिएछ
+test	health	ma dinhu aadha ghanta hidchhu	म दिनहुँ आधा घण्टा हिँड्छु
+test	health	pressureko aushadhi sakiyo, kinna jau	प्रेसरको औषधि सकियो, किन्न जाऊ
+test	health	khoki lageko bela mask lagaunu ramro	खोकी लागेको बेला मास्क लगाउनु राम्रो
+test	health	aakha kamjor bhayo, chasma lagaunuparne bhayo	आँखा कमजोर भयो, चस्मा लगाउनुपर्ने भयो
+test	health	upacharpachhi bubako awastha sudhriyo	उपचारपछि बुबाको अवस्था सुध्रियो
+test	health	malai sancho xaina, aaja aauna sakdina	मलाई सन्चो छैन, आज आउन सक्दिनँ
+test	health	mansik swasthyako barema khulera kura garnuparchha	मानसिक स्वास्थ्यको बारेमा खुलेर कुरा गर्नुपर्छ
+test	weather	aaja kasto garmi xa	आज कस्तो गर्मी छ
+test	weather	bahira pani pariraheko chha, chhata liyera jau	बाहिर पानी परिरहेको छ, छाता लिएर जाऊ
+test	weather	hijo rati thulo huri aayo	हिजो राति ठुलो हुरी आयो
+test	weather	pus maghma kathmanduma dherai jado hunchha	पुस माघमा काठमाडौँमा धेरै जाडो हुन्छ
+test	weather	aakash safa chha, himal dekhinchha	आकाश सफा छ, हिमाल देखिन्छ
+test	weather	bholi paani parcha hola?	भोलि पानी पर्छ होला?
+test	weather	gham lagyo, luga sukauna halau	घाम लाग्यो, लुगा सुकाउन हालौँ
+test	weather	yo barsha monsoon dhilo aayo	यो वर्ष मनसुन ढिलो आयो
+test	weather	badal lageko chha, asina parla jasto chha	बादल लागेको छ, असिना पर्ला जस्तो छ
+test	weather	taraima ahile lu chaleko chha	तराईमा अहिले लू चलेको छ
+test	weather	sirsire hawa chalda kasto majja aayo	सिरसिरे हावा चल्दा कस्तो मज्जा आयो
+test	weather	bihanko kuhirole kehi dekhidaina	बिहानको कुहिरोले केही देखिँदैन
+test	weather	humlama hiu pareko chha re	हुम्लामा हिउँ परेको छ रे
+test	weather	badhile dherai ghar bagayo	बाढीले धेरै घर बगायो
+test	weather	mausam bibhagle bhari barshako chetawani diyeko chha	मौसम विभागले भारी वर्षाको चेतावनी दिएको छ
+test	weather	garmile garda dinbhari pasina aauchha	गर्मीले गर्दा दिनभरि पसिना आउँछ
+test	weather	indreni kati ramro dekhiyo!	इन्द्रेणी कति राम्रो देखियो!
+test	weather	chatyang pardai chha, bhitrai basa	चट्याङ पर्दै छ, भित्रै बस
+test	weather	tapkram 35 degree pugyo	तापक्रम ३५ डिग्री पुग्यो
+test	weather	basanta rituma rukhma naya pat palauchha	वसन्त ऋतुमा रुखमा नयाँ पात पलाउँछ
+test	shopping	yo kurtako kati parchha?	यो कुर्ताको कति पर्छ?
+test	shopping	ali sasto garnus na sahuji	अलि सस्तो गर्नुस् न साहुजी
+test	shopping	golbheda kiloko 80 rupaiya re	गोलभेँडा किलोको ८० रुपैयाँ रे
+test	shopping	masanga khudra paisa xaina	मसँग खुद्रा पैसा छैन
+test	shopping	bazar gayera tarkari kinera lyau	बजार गएर तरकारी किनेर ल्याऊ
+test	shopping	yo juttako size sano vayo	यो जुत्ताको साइज सानो भयो
+test	shopping	mahangi yasari badhyo ki bachat nai hudaina	महँगी यसरी बढ्यो कि बचत नै हुँदैन
+test	shopping	cardle tirna milchha ki cash nai chahinchha?	कार्डले तिर्न मिल्छ कि क्यास नै चाहिन्छ?
+test	shopping	bankma khata kholna ke ke chahinchha?	बैङ्कमा खाता खोल्न के के चाहिन्छ?
+test	shopping	maile uslai 5 hajar sapati diye	मैले उसलाई ५ हजार सापटी दिएँ
+test	shopping	sunko bhau pheri badhyo	सुनको भाउ फेरि बढ्यो
+test	shopping	bill dinus ta	बिल दिनुस् त
+test	shopping	biheko lagi sari kinna newroad gayau	बिहेको लागि सारी किन्न न्युरोड गयौँ
+test	shopping	yo mobile kistama painchha?	यो मोबाइल किस्तामा पाइन्छ?
+test	shopping	paisa bachauna siknuparchha	पैसा बचाउन सिक्नुपर्छ
+test	shopping	rin tirna ajhai 2 barsha lagchha	ऋण तिर्न अझै २ वर्ष लाग्छ
+test	shopping	pasalele malai thagyo	पसलेले मलाई ठग्यो
+test	shopping	chhut kati dinuhunchha?	छुट कति दिनुहुन्छ?
+test	shopping	gharbhada mahinako 15 hajar ho	घरभाडा महिनाको १५ हजार हो
+test	shopping	yo saman firta garna milchha?	यो सामान फिर्ता गर्न मिल्छ?
+test	feelings	malai aaja ekdam khushi lagyo!	मलाई आज एकदम खुसी लाग्यो!
+test	feelings	timro dherai yaad aauchha	तिम्रो धेरै याद आउँछ
+test	feelings	ma timilai maya garchu	म तिमीलाई माया गर्छु
+test	feelings	kina yesto udas dekhiyeko?	किन यस्तो उदास देखिएको?
+test	feelings	malai dar lagiraheko chha	मलाई डर लागिरहेको छ
+test	feelings	risaunu pardaina, maile jiskayeko matra ho	रिसाउनु पर्दैन, मैले जिस्काएको मात्र हो
+test	feelings	usko kura sunera man dukhyo	उसको कुरा सुनेर मन दुख्यो
+test	feelings	eklai basda nyasro lagchha	एक्लै बस्दा न्यास्रो लाग्छ
+test	feelings	chinta nagara, sabai thik hunchha	चिन्ता नगर, सबै ठिक हुन्छ
+test	feelings	aaja ta thakera lakhataran bhaiyo	आज त थाकेर लखतरान भइयो
+test	feelings	timilai dekhera kasto ramailo lagyo	तिमीलाई देखेर कस्तो रमाइलो लाग्यो
+test	feelings	malai maaf gara, galti bhayo	मलाई माफ गर, गल्ती भयो
+test	feelings	usanga bolna man chhaina	ऊसँग बोल्न मन छैन
+test	feelings	aaja kina ho kina, man nai bhari chha	आज किन हो किन, मन नै भारी छ
+test	feelings	hazurko sahayogko lagi dherai dhanyabad	हजुरको सहयोगको लागि धेरै धन्यवाद
+test	feelings	laj lagera ma ta ratai bhaye	लाज लागेर म त रातै भएँ
+test	feelings	usle jhut boleko thaha payera ris uthyo	उसले झुट बोलेको थाहा पाएर रिस उठ्यो
+test	feelings	ma dherai aattiyeko xu	म धेरै आत्तिएको छु
+test	feelings	sapana pura bhayo, bishwas nai lagena	सपना पूरा भयो, विश्वास नै लागेन
+test	feelings	timi bina ghar sunsan lagchha	तिमी बिना घर सुनसान लाग्छ
+test	plans	bholi bihan 6 baje uthnuparchha	भोलि बिहान ६ बजे उठ्नुपर्छ
+test	plans	sombar ke garne bichar chha?	सोमबार के गर्ने विचार छ?
+test	plans	ma arko barsha Japan janchhu	म अर्को वर्ष जापान जान्छु
+test	plans	ekchhin parkha, ma aaihalchhu	एकछिन पर्ख, म आइहाल्छु
+test	plans	kati baje bhetne?	कति बजे भेट्ने?
+test	plans	parsidekhi school bida hudai chha	पर्सिदेखि स्कुल बिदा हुँदै छ
+test	plans	aaja ta dhilo bhaisakyo, bholi garaula	आज त ढिलो भइसक्यो, भोलि गरौँला
+test	plans	hami sanibar picnic jane yojana banaudai chhau	हामी शनिबार पिकनिक जाने योजना बनाउँदै छौँ
+test	plans	karyakramma samayamai aaipugnuhola	कार्यक्रममा समयमै आइपुग्नुहोला
+test	plans	ma 10 minetma pugchhu	म १० मिनेटमा पुग्छु
+test	plans	agami mahinadekhi naya gharma sarchhau	आगामी महिनादेखि नयाँ घरमा सर्छौँ
+test	plans	hijoaaja fursad nai chhaina	हिजोआज फुर्सद नै छैन
+test	plans	belukatira phone garchhu hai	बेलुकातिर फोन गर्छु है
+test	plans	yo kaam kahilesamma sakinchha?	यो काम कहिलेसम्म सकिन्छ?
+test	plans	timi aauchhau ki aaudainau, pakka bhana	तिमी आउँछौ कि आउँदैनौ, पक्का भन
+test	plans	2 barshapachhi ma aafnai byawasaya suru garnechhu	२ वर्षपछि म आफ्नै व्यवसाय सुरु गर्नेछु
+test	plans	ahile byasta chhu, pachhi call garchhu	अहिले व्यस्त छु, पछि कल गर्छु
+test	plans	janmadin kahile ho timro?	जन्मदिन कहिले हो तिम्रो?
+test	plans	aaune hapta bihibar bhetaula	आउने हप्ता बिहीबार भेटौँला
+test	plans	ghadima kati bajyo, hernus ta	घडीमा कति बज्यो, हेर्नुस् त
+test	festivals	dashainma hajurbuwako hatbata tika thapinchha	दसैँमा हजुरबुवाको हातबाट टीका थापिन्छ
+test	festivals	laxmipujako sanjh gharbhari diyo balinchha	लक्ष्मीपूजाको साँझ घरभरि दियो बालिन्छ
+test	festivals	tapailai naya barshako hardik shubhakamana!	तपाईंलाई नयाँ वर्षको हार्दिक शुभकामना!
+test	festivals	holima rang khelna aau hai	होलीमा रङ खेल्न आऊ है
+test	festivals	tijma didibahiniharu rato sari lagayera nachchhan	तीजमा दिदीबहिनीहरू रातो सारी लगाएर नाच्छन्
+test	festivals	chhath parba taraima dhumdhamsanga manainchha	छठ पर्व तराईमा धुमधामसँग मनाइन्छ
+test	festivals	lhosarma hami gumba gayera nachgan garchhau	ल्होसारमा हामी गुम्बा गएर नाचगान गर्छौँ
+test	festivals	shivaratrima pashupatima thoolo bhid lagchha	शिवरात्रिमा पशुपतिमा ठुलो भिड लाग्छ
+test	festivals	bhaitikako din gharma anarsa ra fini pakchha	भाइटीकाको दिन घरमा अनरसा र फिनी पाक्छ
+test	festivals	indrajatra herna basantapur jane ho?	इन्द्रजात्रा हेर्न वसन्तपुर जाने हो?
+test	festivals	buddha jayantima lumbinima dip jalainchha	बुद्ध जयन्तीमा लुम्बिनीमा दीप जलाइन्छ
+test	festivals	mandirma puja garera prasad lyaye	मन्दिरमा पूजा गरेर प्रसाद ल्याएँ
+test	festivals	bihema panche baja bajeko sunda ramailo lagchha	बिहेमा पञ्चे बाजा बजेको सुन्दा रमाइलो लाग्छ
+test	festivals	maghe sankrantima tilko laddu ra tarul khainchha	माघे सङ्क्रान्तिमा तिलको लड्डु र तरुल खाइन्छ
+test	festivals	deusi bhailo khelna ketaketi aaye	देउसी भैलो खेल्न केटाकेटी आए
+test	festivals	hamro sanskriti hamrai pahichan ho.	हाम्रो संस्कृति हाम्रै पहिचान हो।
+test	festivals	janai purnimama kwati khane chalan chha	जनै पूर्णिमामा क्वाँटी खाने चलन छ
+test	festivals	christmasma thamelma kasto jhilimili hunchha	क्रिसमसमा ठमेलमा कस्तो झिलिमिली हुन्छ
+test	festivals	ghatasthapanako din jamara rakhinchha	घटस्थापनाको दिन जमरा राखिन्छ
+test	festivals	newari bhojma 84 byanjan hunchha re	नेवारी भोजमा ८४ व्यञ्जन हुन्छ रे
+test	village	gaunma ahile dhan ropai chaldai chha	गाउँमा अहिले धान रोपाइँ चल्दै छ
+test	village	parma lagayera kodo ropiyo	पर्म लगाएर कोदो रोपियो
+test	village	bhaisile aaja dudh diyena	भैँसीले आज दूध दिएन
+test	village	bakhra charauna ban gayeko chhu	बाख्रा चराउन वन गएको छु
+test	village	makai bhachne bela bhayo	मकै भाँच्ने बेला भयो
+test	village	pani naparepachhi bali sukyo	पानी नपरेपछि बाली सुक्यो
+test	village	hamro gaunma ballatalla motarbato khulyo	हाम्रो गाउँमा बल्लतल्ल मोटरबाटो खुल्यो
+test	village	kodalo liyera bari khanna jau	कोदालो लिएर बारी खन्न जाऊ
+test	village	gothma gai byayeko cha	गोठमा गाई ब्याएको छ
+test	village	yo saal suntala ramro falyo	यो साल सुन्तला राम्रो फल्यो
+test	village	dharama pani aayena, kuwabata bokera lyaye	धारामा पानी आएन, कुवाबाट बोकेर ल्याएँ
+test	village	kisanle mal ra biu samayama paudainan	किसानले मल र बिउ समयमा पाउँदैनन्
+test	village	halile goru narera khet jotyo	हलीले गोरु नारेर खेत जोत्यो
+test	village	daura katna jangal januparchha	दाउरा काट्न जङ्गल जानुपर्छ
+test	village	gaunka dherai yuva bidesh gaye	गाउँका धेरै युवा विदेश गए
+test	village	kukhurale phul pareko chha	कुखुराले फुल पारेको छ
+test	village	tarkari bechera gharkharcha chalchha	तरकारी बेचेर घरखर्च चल्छ
+test	village	kulo bhatkiyo, sinchai garna paiyena	कुलो भत्कियो, सिँचाइ गर्न पाइएन
+test	village	hamro gaun pahadko tuppoma xa	हाम्रो गाउँ पहाडको टुप्पोमा छ
+test	village	bandarle makai sabai khaidiyo	बाँदरले मकै सबै खाइदियो
+test	sport	Nepalle aaja cricket jityo!	नेपालले आज क्रिकेट जित्यो!
+test	sport	timi football khelchhau?	तिमी फुटबल खेल्छौ?
+test	sport	match kati bajedekhi ho?	म्याच कति बजेदेखि हो?
+test	sport	usle antim minetma gol garyo	उसले अन्तिम मिनेटमा गोल गर्‍यो
+test	sport	hamro team finalma pugyo	हाम्रो टिम फाइनलमा पुग्यो
+test	sport	rangashala darshakle khachakhach thiyo	रङ्गशाला दर्शकले खचाखच थियो
+test	sport	ma harek bihan daudna janchhu	म हरेक बिहान दौडन जान्छु
+test	sport	volleyball nepalko rastriya khel ho	भलिबल नेपालको राष्ट्रिय खेल हो
+test	sport	khelma harjit bhairahanchha	खेलमा हारजित भइरहन्छ
+test	sport	didile swarna padak jitera deshko naam rakhnubhayo	दिदीले स्वर्ण पदक जितेर देशको नाम राख्नुभयो
+test	sport	aajako khel barabarima tungiyo	आजको खेल बराबरीमा टुङ्गियो
+test	sport	prashikshakle kheladiharulai kada abhyas garaunubhayo	प्रशिक्षकले खेलाडीहरूलाई कडा अभ्यास गराउनुभयो
+test	sport	kabaddi khelna aauchha timilai?	कबड्डी खेल्न आउँछ तिमीलाई?
+test	sport	refereele pahelo card dekhayo	रेफ्रीले पहेँलो कार्ड देखायो
+test	sport	paudi khelna sikna man chha	पौडी खेल्न सिक्न मन छ
+test	sport	world cup herna ratbhar jagai base	वर्ल्ड कप हेर्न रातभर जागै बसेँ
+test	sport	kaptanle 50 run banayo	कप्तानले ५० रन बनायो
+test	sport	ma badmintonma timilai haraidinchhu	म ब्याडमिन्टनमा तिमीलाई हराइदिन्छु
+test	sport	sagarmatha chadhna sajilo kaam hoina	सगरमाथा चढ्न सजिलो काम होइन
+test	sport	kasle jitla, timilai ke lagchha?	कसले जित्ला, तिमीलाई के लाग्छ?
+test	news	pradhanmantrile aaja deshbasiko naamma sambodhan garnubhayo	प्रधानमन्त्रीले आज देशवासीको नाममा सम्बोधन गर्नुभयो
+test	news	chunab kahile hune bhayo?	चुनाव कहिले हुने भयो?
+test	news	sarkarle naya budget lyayo	सरकारले नयाँ बजेट ल्यायो
+test	news	petrolko mulya literma 5 rupaiya ghatyo	पेट्रोलको मूल्य लिटरमा ५ रुपैयाँ घट्यो
+test	news	bhrashtachar rokna sabai milnuparchha	भ्रष्टाचार रोक्न सबै मिल्नुपर्छ
+test	news	dalharuko baithak bholi basdai chha	दलहरूको बैठक भोलि बस्दै छ
+test	news	bhukampa piditle ajhai rahat payeka chhainan	भूकम्प पीडितले अझै राहत पाएका छैनन्
+test	news	berojgari samasya din pratidin badhdai chha	बेरोजगारी समस्या दिन प्रतिदिन बढ्दै छ
+test	news	sadak durghatanama 3 janako mrityu bhayo	सडक दुर्घटनामा ३ जनाको मृत्यु भयो
+test	news	kalobajarile janatalai marka pareko chha	कालोबजारीले जनतालाई मर्का परेको छ
+test	news	aajako samachar padhyau?	आजको समाचार पढ्यौ?
+test	news	rastrapatile naya rajdut niyukta garnubhayo	राष्ट्रपतिले नयाँ राजदूत नियुक्त गर्नुभयो
+test	news	sarbochcha adalatle faisala sunayo	सर्वोच्च अदालतले फैसला सुनायो
+test	news	Nepalko sambidhan 2072 salma jari bhayo.	नेपालको संविधान २०७२ सालमा जारी भयो।
+test	news	pradhikaranle bijuli katdainau bhaneko chha	प्राधिकरणले बिजुली काट्दैनौँ भनेको छ
+test	news	nagarpalikale sadak safa garna thalyo	नगरपालिकाले सडक सफा गर्न थाल्यो
+test	news	shiksha ra swasthya sabaiko adhikar ho	शिक्षा र स्वास्थ्य सबैको अधिकार हो
+test	news	andolanle garda yatayat thappa bhayo	आन्दोलनले गर्दा यातायात ठप्प भयो
+test	news	mahila hinsabiruddha awaj uthaunuparchha	महिला हिंसाविरुद्ध आवाज उठाउनुपर्छ
+test	news	nirbachan aayogle matdata namawali sarbajanik garyo	निर्वाचन आयोगले मतदाता नामावली सार्वजनिक गर्‍यो
+test	tech	phone chargema rakheko chhu	फोन चार्जमा राखेको छु
+test	tech	wifiko password ke ho?	वाइफाइको पासवर्ड के हो?
+test	tech	net ekdam slow xa aaja	नेट एकदम स्लो छ आज
+test	tech	photo viberma pathaideu na	फोटो भाइबरमा पठाइदेऊ न
+test	tech	laptop hang bhayo, restart garnuparla	ल्यापटप ह्याङ भयो, रिस्टार्ट गर्नुपर्ला
+test	tech	googlema khojda paihalchha	गुगलमा खोज्दा पाइहाल्छ
+test	tech	facebookma timro photo dekhe	फेसबुकमा तिम्रो फोटो देखेँ
+test	tech	yo app download garna mildaina	यो एप डाउनलोड गर्न मिल्दैन
+test	tech	online classma camera on garnus	अनलाइन क्लासमा क्यामेरा अन गर्नुस्
+test	tech	screenshot liyera pathau ta	स्क्रिनसट लिएर पठाऊ त
+test	tech	data pack sakiyo, recharge garideu na	डाटा प्याक सकियो, रिचार्ज गरिदेऊ न
+test	tech	youtubema nepali git sundai chhu	युट्युबमा नेपाली गीत सुन्दै छु
+test	tech	computerma virus lagyo jasto cha	कम्प्युटरमा भाइरस लाग्यो जस्तो छ
+test	tech	message herera reply gara hai	म्यासेज हेरेर रिप्लाई गर है
+test	tech	esewabata paisa pathaidiye	इसेवाबाट पैसा पठाइदिएँ
+test	tech	video call garna milchha ahile?	भिडियो कल गर्न मिल्छ अहिले?
+test	tech	mero account hack vayo	मेरो अकाउन्ट ह्याक भयो
+test	tech	link click garera form bharnus	लिङ्क क्लिक गरेर फारम भर्नुस्
+test	tech	bluetooth on gara, file pathauchhu	ब्लुटुथ अन गर, फाइल पठाउँछु
+test	tech	software update garepachhi battery chhito sakinchha	सफ्टवेयर अपडेट गरेपछि ब्याट्री छिटो सकिन्छ

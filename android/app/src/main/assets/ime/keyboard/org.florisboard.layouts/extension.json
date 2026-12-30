@@ -1,0 +1,160 @@
+{
+  "$": "ime.extension.keyboard",
+  "meta": {
+    "id": "org.florisboard.layouts",
+    "version": "0.1.0",
+    "title": "Default layouts",
+    "description": "Default layouts which are always available.",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>"
+    ],
+    "license": "apache-2.0"
+  },
+  "layouts": {
+    "characters": [
+      {
+        "id": "qwerty",
+        "label": "QWERTY",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      },
+      {
+        "id": "nepali",
+        "label": "नेपाली",
+        "authors": [
+          "nepal-open-systems"
+        ],
+        "direction": "ltr",
+        "modifier": "org.florisboard.layouts:nepali"
+      }
+    ],
+    "charactersMod": [
+      {
+        "id": "default",
+        "label": "Default character modifier layout",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      },
+      {
+        "id": "nepali",
+        "label": "नेपाली",
+        "authors": [
+          "nepal-open-systems"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "extension": [
+      {
+        "id": "clipboard_cursor_row",
+        "label": "Clipboard Cursor Row",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "numeric": [
+      {
+        "id": "western_arabic",
+        "label": "Western Arabic",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "numericAdvanced": [
+      {
+        "id": "western_arabic",
+        "label": "Western Arabic",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "numericRow": [
+      {
+        "id": "devanagari",
+        "label": "Devanagari",
+        "authors": [
+          "yashpalgoyal1304"
+        ],
+        "direction": "ltr"
+      },
+      {
+        "id": "western_arabic",
+        "label": "Western Arabic",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "phone": [
+      {
+        "id": "telpad",
+        "label": "Simple telpad input",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "phone2": [
+      {
+        "id": "telpad",
+        "label": "Simple telpad input (advanced controls)",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "symbols": [
+      {
+        "id": "western",
+        "label": "Western",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "symbolsMod": [
+      {
+        "id": "default",
+        "label": "Default",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "symbols2": [
+      {
+        "id": "western",
+        "label": "Western",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ],
+    "symbols2Mod": [
+      {
+        "id": "default",
+        "label": "Default",
+        "authors": [
+          "patrickgold"
+        ],
+        "direction": "ltr"
+      }
+    ]
+  }
+}

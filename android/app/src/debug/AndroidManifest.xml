@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Every kind of field in one place, to test the keyboard with -->
+        <activity
+            android:name="org.nepalopensystems.akshar.FieldsActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault"
+            android:windowSoftInputMode="adjustResize"/>
+    </application>
+</manifest>

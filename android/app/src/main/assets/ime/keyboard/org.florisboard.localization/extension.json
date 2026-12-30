@@ -1,0 +1,63 @@
+{
+  "$": "ime.extension.keyboard",
+  "meta": {
+    "id": "org.florisboard.localization",
+    "version": "0.2.0",
+    "title": "Default subtype presets / popup mappings",
+    "description": "Default subtype presets and popup mappings which are always available.",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>"
+    ],
+    "license": "apache-2.0"
+  },
+  "dependencies": [
+    "org.florisboard.composers",
+    "org.florisboard.currencysets",
+    "org.florisboard.layouts"
+  ],
+  "punctuationRules": [
+    {
+      "id": "default",
+      "label": "Default",
+      "symbolsPrecedingAutoSpace": ".,?‽!\"&%)]}»",
+      "symbolsFollowingAutoSpace": "",
+      "symbolsPrecedingPhantomSpace": ".,;:?‽!&%)]}»©®™",
+      "symbolsFollowingPhantomSpace": "¿⸘¡([{",
+      "symbolsTerminatingSentence": ".?‽!"
+    },
+    {
+      "id": "nepali",
+      "label": "नेपाली",
+      "symbolsPrecedingAutoSpace": ".,?‽!\"&%)]}»।॥",
+      "symbolsFollowingAutoSpace": "",
+      "symbolsPrecedingPhantomSpace": ".,;:?‽!&%)]}»©®™।॥",
+      "symbolsFollowingPhantomSpace": "¿⸘¡([{",
+      "symbolsTerminatingSentence": ".?‽!।॥"
+    }
+  ],
+  "popupMappings": [
+    {
+      "id": "default",
+      "authors": [
+        "patrickgold"
+      ]
+    },
+    {
+      "id": "en",
+      "authors": [
+        "patrickgold"
+      ]
+    }
+  ],
+  "subtypePresets": [
+    {
+      "languageTag": "en-US",
+      "composer": "org.florisboard.composers:appender",
+      "currencySet": "org.florisboard.currencysets:dollar",
+      "popupMapping": "org.florisboard.localization:en",
+      "preferred": {
+        "characters": "org.florisboard.layouts:qwerty"
+      }
+    }
+  ]
+}

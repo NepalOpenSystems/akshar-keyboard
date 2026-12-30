@@ -1,0 +1,76 @@
+{
+  "$": "ime.extension.keyboard",
+  "meta": {
+    "id": "org.florisboard.currencysets",
+    "version": "0.1.0",
+    "title": "Default currency sets",
+    "description": "Default currency sets which are always available.",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>"
+    ],
+    "license": "apache-2.0"
+  },
+  "currencySets": [
+    {
+      "id": "dollar",
+      "label": "Dollar ($)",
+      "slots": [
+        {
+          "code": 36,
+          "label": "$"
+        },
+        {
+          "code": 162,
+          "label": "¢"
+        },
+        {
+          "code": 8364,
+          "label": "€"
+        },
+        {
+          "code": 163,
+          "label": "£"
+        },
+        {
+          "code": 165,
+          "label": "¥"
+        },
+        {
+          "code": 8369,
+          "label": "₱"
+        }
+      ]
+    },
+    {
+      "id": "nepalese_rupee",
+      "label": "Nepalese rupee (रु)",
+      "slots": [
+        {
+          "$": "multi_text_key",
+          "codePoints": [2352, 2369],
+          "label": "रु"
+        },
+        {
+          "code": 36,
+          "label": "$"
+        },
+        {
+          "code": 8364,
+          "label": "€"
+        },
+        {
+          "code": 8377,
+          "label": "₹"
+        },
+        {
+          "code": 163,
+          "label": "£"
+        },
+        {
+          "code": 165,
+          "label": "¥"
+        }
+      ]
+    }
+  ]
+}

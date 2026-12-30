@@ -1,0 +1,32 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "org.florisboard.themes",
+    "version": "0.2.0",
+    "title": "FlorisBoard default themes",
+    "description": "Default themes (both day and night) for the keyboard UI",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>",
+      "lm41 <lm41@lm41.xyz>"
+    ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "akshar_day",
+      "label": "Akshar Day",
+      "authors": [
+        "nepal-open-systems"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "akshar_night",
+      "label": "Akshar Night",
+      "authors": [
+        "nepal-open-systems"
+      ],
+      "isNight": true
+    }
+  ]
+}
