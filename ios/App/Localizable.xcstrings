@@ -1,16 +1,360 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Type here": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यहाँ लेख्नुहोस्"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "१"
+          }
+        }
+      }
+    },
+    "2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "२"
+          }
+        }
+      }
+    },
+    "Akshar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षर"
+          }
+        }
+      }
+    },
+    "Akshar needs the microphone to hear you. Your voice stays on this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तपाईंको कुरा सुन्न अक्षरलाई माइक चाहिन्छ। आवाज यही फोनमा रहन्छ।"
+          }
+        }
+      }
+    },
+    "Allow the microphone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक चलाउन दिनुहोस्"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रद्द गर्नुहोस्"
+          }
+        }
+      }
+    },
+    "Choose Akshar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षर छान्नुहोस्"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाउनुहोस्"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कपी भयो"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कपी गर्नुहोस्"
+          }
+        }
+      }
+    },
+    "Credits and licences" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्रेय र इजाजतपत्र"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भयो"
+          }
+        }
+      }
+    },
+    "Everything works without the internet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबै कुरा इन्टरनेटबिनै चल्छ।"
+          }
+        }
+      }
+    },
+    "Finish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टुङ्ग्याउनुहोस्"
+          }
+        }
+      }
+    },
+    "Hold the globe under any keyboard and pick Akshar." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किबोर्डमुनिको पृथ्वीको चिह्न थिचिराखेर अक्षर छान्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Nothing was heard. Tap to try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केही सुनिएन। फेरि बोल्न थिच्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Open Settings, tap Keyboards and turn on Akshar. It needs no full access." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिङमा Keyboards थिचेर अक्षर खोल्नुहोस्। यसलाई पूर्ण पहुँच चाहिँदैन।"
+          }
+        }
+      }
+    },
+    "Speak again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फेरि बोल्नुहोस्"
+          }
+        }
+      }
+    },
+    "Speak in Nepali" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नेपालीमा बोल्नुहोस्"
+          }
+        }
+      }
+    },
+    "The keyboard also offers these words, in any app, for ten minutes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यी शब्द दस मिनेटसम्म जुनसुकै एपमा किबोर्डले पनि देखाउँछ।"
+          }
+        }
+      }
+    },
+    "The microphone is not free. Another app may be using it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माइक खाली छैन। अर्को एपले चलाइरहेको हुन सक्छ।"
+          }
+        }
+      }
+    },
+    "Turn on Akshar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षर खोल्नुहोस्"
+          }
+        }
+      }
+    },
+    "Two spaces end a sentence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दुई पटक खाली ठाउँ थिच्दा वाक्य टुङ्गिन्छ"
+          }
+        }
+      }
+    },
+    "Type Nepali with English letters, or just speak." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्ग्रेजी अक्षरले नेपाली टाइप गर्नुहोस्, वा बोल्नुहोस्।"
+          }
+        }
+      }
+    },
+    "Voice typing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोलेर टाइप गर्नुहोस्"
+          }
+        }
+      }
+    },
+    "credits.letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepali from English letters uses IndicXlit by AI4Bharat, under the MIT License."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्ग्रेजी अक्षरबाट नेपाली बनाउन AI4Bharat को IndicXlit प्रयोग हुन्छ (MIT License)।"
+          }
+        }
+      }
+    },
+    "credits.runtime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The models run on LiteRT by Google, under the Apache License 2.0. The letter in the icon is from Noto Sans Devanagari, under the SIL Open Font License 1.1."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मोडेलहरू Google को LiteRT मा चल्छन् (Apache License 2.0)। आइकनको अक्षर Noto Sans Devanagari बाट लिइएको हो (SIL Open Font License 1.1)।"
+          }
+        }
+      }
+    },
+    "credits.speech" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powered by Shrota ASR by Nikit Hamal (https://github.com/NikitHamal/asr), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: converted for phones, and the word list was shortened."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बोलेर टाइप गर्ने सुविधा निकित हमालको Shrota ASR (https://github.com/NikitHamal/asr) बाट चल्छ, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)। परिवर्तन: फोनका लागि रूपान्तरण गरियो र शब्दसूची छोट्याइयो।"
+          }
+        }
+      }
+    },
+    "credits.spelling" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelling help uses Varnavinyas, under the MIT License or the Apache License 2.0."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिज्जे सहयोगका लागि Varnavinyas प्रयोग हुन्छ (MIT License वा Apache License 2.0)।"
+          }
+        }
+      }
+    },
+    "mero naam becomes मेरो नाम" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mero naam लेख्दा मेरो नाम हुन्छ"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.1"
 }

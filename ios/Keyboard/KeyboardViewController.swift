@@ -1,124 +1,212 @@
 import UIKit
-import os
 
 final class KeyboardViewController: UIInputViewController {
-    private let log = Logger(subsystem: "org.nepalopensystems.akshar.fit", category: "measure")
-    private var configuration = Configuration.all[0]
-    private lazy var engine = Engine(configuration: configuration)
-    private let keys = KeyboardView()
-    private var conversion: Task<Void, Never>?
-    /// The word the guesses on screen belong to.
-    private var converted: (word: String, guesses: [String])?
+    private static let languageKey = "language"
+    private static let spokenKey = "spoken"
+
+    private let bar = Bar()
+    private let keys = KeysView()
+    private lazy var typist = Typist(
+        paper: self, thinker: Thinker(resources: Bundle.main.bundleURL, caches: .cachesDirectory))
+    private var barHeight: NSLayoutConstraint?
+    private var keysHeight: NSLayoutConstraint?
+    private var shift = Shift.off
+    private var lastShift: ContinuousClock.Instant?
+    /// Signs that addresses need next to the space bar.
+    private var address: String?
+
+    override func loadView() {
+        let view = ClickingView(frame: .zero, inputViewStyle: .keyboard)
+        view.allowsSelfSizing = true
+        inputView = view
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let saved = UserDefaults.standard.integer(forKey: "configuration")
-        if Configuration.all.indices.contains(saved) { configuration = Configuration.all[saved] }
+        let saved = UserDefaults.standard.string(forKey: Self.languageKey)
+        typist.language = saved.flatMap(Typist.Language.init) ?? .nepali
 
-        keys.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keys)
+        for part in [bar, keys] {
+            part.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(part)
+        }
+        let barHeight = bar.heightAnchor.constraint(equalToConstant: 46)
+        let keysHeight = keys.heightAnchor.constraint(equalToConstant: 216)
+        // The system sizes the view first, and only then asks us.
+        keysHeight.priority = .init(999)
+        self.barHeight = barHeight
+        self.keysHeight = keysHeight
         NSLayoutConstraint.activate([
+            bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bar.topAnchor.constraint(equalTo: view.topAnchor),
+            keys.topAnchor.constraint(equalTo: bar.bottomAnchor),
             keys.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             keys.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            keys.topAnchor.constraint(equalTo: view.topAnchor),
-            keys.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            keys.heightAnchor.constraint(equalToConstant: 276),
+            keys.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -4),
+            barHeight, keysHeight,
         ])
-        keys.configurationName = configuration.name
+
+        typist.onSuggestions = { [weak self] in self?.bar.show($0) }
+        typist.onSpokenUsed = { UserDefaults.standard.set($0, forKey: Self.spokenKey) }
+        bar.onPick = { [weak self] in
+            self?.typist.pick($0)
+            self?.settleShift()
+        }
+        bar.onLanguage = { [weak self] in self?.switchLanguage() }
         keys.onKey = { [weak self] in self?.press($0) }
-        keys.nextKeyboard.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
+        keys.onDeleteWord = { [weak self] in self?.typist.deleteWord() }
+        keys.onMoveCursor = { [weak self] in self?.moveCursor($0) }
+        keys.onPress = { UIDevice.current.playInputClick() }
+        keys.globe.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
+        registerForTraitChanges([UITraitVerticalSizeClass.self]) { (self: Self, _) in self.size() }
+        size()
+        typist.warmUp()
     }
 
-    override func viewWillLayoutSubviews() {
-        super.viewWillLayoutSubviews()
-        keys.nextKeyboard.isHidden = !needsInputModeSwitchKey
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        typist.doubleSpaceEndsSentence = Shared.doubleSpaceEndsSentence
+        let used = UserDefaults.standard.string(forKey: Self.spokenKey)
+        typist.spoken = Shared.spoken().flatMap { $0.id == used ? nil : $0 }
+        readField(isNew: true)
     }
 
     override func textDidChange(_ textInput: (any UITextInput)?) {
         super.textDidChange(textInput)
-        if currentWord.isEmpty { clear() }
+        readField(isNew: false)
     }
 
-    /// The Latin letters just before the cursor.
-    private var currentWord: String {
-        let before = textDocumentProxy.documentContextBeforeInput ?? ""
-        return String(before.reversed().prefix { $0.isASCII && $0.isLetter }.reversed())
+    override func selectionDidChange(_ textInput: (any UITextInput)?) {
+        super.selectionDidChange(textInput)
+        typist.refresh()
     }
 
-    private func press(_ key: KeyboardView.Key) {
+    /// Another app, or the next field, may want other keys.
+    private func readField(isNew: Bool) {
+        let field = textDocumentProxy
+        let type = field.keyboardType ?? .default
+        let secrets: Set<UITextContentType> = [.username, .password, .newPassword, .oneTimeCode, .emailAddress, .URL]
+        let isSecret = (field.textContentType ?? nil).map(secrets.contains) ?? false
+        let digits: Page? =
+            switch type {
+            case .numberPad, .asciiCapableNumberPad, .phonePad: .pad(point: false)
+            case .decimalPad: .pad(point: true)
+            default: nil
+            }
+        address =
+            switch type {
+            case .emailAddress: "@."
+            case .URL: "/."
+            default: nil
+            }
+        let isExact = digits != nil || address != nil || isSecret || type == .asciiCapable
+        let kind: Typist.Field = isExact ? .exact : .words
+        let isOther = isNew || kind != typist.kind
+        typist.kind = kind
+        overrideUserInterfaceStyle = field.keyboardAppearance == .dark ? .dark : .unspecified
+
+        if let digits {
+            show(digits)
+        } else if isOther {
+            show(type == .numbersAndPunctuation ? .numbers : .letters)
+        } else if case .pad = keys.page {
+            show(.letters)
+        } else {
+            show(keys.page)
+        }
+        bar.show(typist.language, isOffered: !isExact, animated: false)
+        typist.refresh()
+        settleShift()
+    }
+
+    private func show(_ page: Page) {
+        let isNepali = typist.language == .nepali && typist.kind == .words
+        keys.show(page, .init(globe: needsInputModeSwitchKey, address: address, isNepali: isNepali))
+        dress()
+    }
+
+    private func dress() {
+        let isNepali = typist.language == .nepali && typist.kind == .words
+        keys.style = .init(
+            shift: shift, space: isNepali ? "नेपाली" : "English", enter: textDocumentProxy.returnKeyType ?? .default)
+    }
+
+    private func press(_ key: Key) {
         switch key {
-        case .letter(let letter):
-            textDocumentProxy.insertText(letter)
-            convert()
-        case .delete:
-            textDocumentProxy.deleteBackward()
-            convert()
+        case .sign(let sign, _):
+            let isLetter = sign.unicodeScalars.allSatisfy(\.isEnglishLetter)
+            typist.type(isLetter && shift != .off ? sign.uppercased() : sign)
+            if sign == "'", keys.page != .letters { show(.letters) }
         case .space:
-            if let guess = guessesForCurrentWord.first { replaceWord(with: guess) }
-            textDocumentProxy.insertText(" ")
-            clear()
-        case .guess(let guess):
-            replaceWord(with: guess)
-            clear()
-        case .configuration:
-            nextConfiguration()
-        case .measure:
-            measure()
+            typist.space()
+            if keys.page == .numbers || keys.page == .signs { show(.letters) }
+        case .enter:
+            typist.enter()
+        case .delete:
+            typist.delete()
+        case .shift:
+            pressShift()
+            return
+        case .page(let page):
+            show(page)
+            return
+        case .globe:
+            advanceToNextInputMode()
+            return
         }
+        settleShift()
     }
 
-    private var guessesForCurrentWord: [String] {
-        guard let converted, converted.word == currentWord else { return [] }
-        return converted.guesses
+    /// Twice quickly keeps the capitals on.
+    private func pressShift() {
+        let now = ContinuousClock.now
+        let isSecond = lastShift.map { now - $0 < .milliseconds(320) } ?? false
+        shift = isSecond ? .locked : shift == .off ? .once : .off
+        lastShift = now
+        dress()
     }
 
-    private func replaceWord(with guess: String) {
-        for _ in currentWord { textDocumentProxy.deleteBackward() }
-        textDocumentProxy.insertText(guess)
+    /// Capitals start English sentences. Nepali has none.
+    private func settleShift() {
+        guard shift != .locked else { return dress() }
+        let wants = textDocumentProxy.autocapitalizationType ?? .sentences
+        let isEnglish = typist.language == .english && typist.kind == .words
+        shift = isEnglish && (wants == .allCharacters || wants != .none && typist.startsSentence) ? .once : .off
+        dress()
     }
 
-    private func clear() {
-        conversion?.cancel()
-        converted = nil
-        keys.guesses = []
+    private func switchLanguage() {
+        typist.settle()
+        typist.language = typist.language.other
+        UserDefaults.standard.set(typist.language.rawValue, forKey: Self.languageKey)
+        shift = .off
+        bar.show(typist.language, isOffered: true, animated: true)
+        show(keys.page)
+        settleShift()
     }
 
-    private func convert() {
-        let word = currentWord
-        guard !word.isEmpty else { return clear() }
-        conversion?.cancel()
-        conversion = Task { [weak self, engine] in
-            do {
-                guard let guesses = try await engine.guesses(for: word.lowercased()), !Task.isCancelled else { return }
-                self?.converted = (word, guesses)
-                self?.keys.guesses = guesses
-            } catch {
-                self?.keys.show(report: "\(error)")
-            }
-        }
+    private func moveCursor(_ steps: Int) {
+        textDocumentProxy.adjustTextPosition(byCharacterOffset: steps)
+        typist.refresh()
     }
 
-    private func nextConfiguration() {
-        let index = (Configuration.all.firstIndex(of: configuration) ?? 0) + 1
-        configuration = Configuration.all[index % Configuration.all.count]
-        UserDefaults.standard.set(index % Configuration.all.count, forKey: "configuration")
-        keys.configurationName = configuration.name
-        clear()
-        Task { [engine, configuration] in await engine.use(configuration) }
+    /// Sideways there is less room, so everything is lower.
+    private func size() {
+        let isLow = traitCollection.verticalSizeClass == .compact
+        barHeight?.constant = isLow ? 38 : 46
+        keysHeight?.constant = isLow ? 156 : 216
     }
+}
 
-    private func measure() {
-        clear()
-        keys.show(report: String(localized: "Measuring…"), canClose: false)
-        Task { [weak self, engine] in
-            do {
-                let report = try await engine.measure()
-                self?.log.notice("\(report.json, privacy: .public)")
-                self?.keys.show(report: report.text)
-            } catch {
-                self?.log.error("\(String(describing: error), privacy: .public)")
-                self?.keys.show(report: "\(error)")
-            }
-        }
-    }
+extension KeyboardViewController: Paper {
+    var before: String { textDocumentProxy.documentContextBeforeInput ?? "" }
+    var hasSelection: Bool { textDocumentProxy.selectedText?.isEmpty == false }
+    func insert(_ text: String) { textDocumentProxy.insertText(text) }
+    func deleteBackward() { textDocumentProxy.deleteBackward() }
+}
+
+/// Lets the keys click, if the phone's settings say so.
+private final class ClickingView: UIInputView, UIInputViewAudioFeedback {
+    var enableInputClicksWhenVisible: Bool { true }
 }

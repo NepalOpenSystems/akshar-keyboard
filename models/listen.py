@@ -45,7 +45,9 @@ class Listener:
         short = -len(heard) % FRAMES
         heard = np.concatenate([heard, np.repeat(self.silence()[None], short, 0)])
         kept = {
-            name: np.zeros(x["shape"], np.float32) for name, x in self.given.items() if name.startswith("cache")
+            name: np.zeros(x["shape"], np.float32)
+            for name, x in self.given.items()
+            if name.startswith("cache")
         }
         result = []
         for i in range(0, len(heard), FRAMES):
@@ -53,7 +55,9 @@ class Listener:
             outputs = self.run(feats=heard[None, i : i + FRAMES], offset=offset, **kept)
             values = [outputs[f"output_{n}"] for n in range(6)]
             result.append(values[0][0])
-            kept = dict(zip(["cache_k", "cache_v", "cache_conv", "cache_sub1", "cache_sub2"], values[1:], strict=True))
+            kept = dict(
+                zip(["cache_k", "cache_v", "cache_conv", "cache_sub1", "cache_sub2"], values[1:], strict=True)
+            )
         return np.concatenate(result)
 
     def silence(self) -> np.ndarray:

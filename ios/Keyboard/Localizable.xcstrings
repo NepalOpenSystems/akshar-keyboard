@@ -1,176 +1,171 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Measure": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नाप्नुहोस्"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Capital letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठुला अक्षर"
           }
         }
       }
     },
-    "space": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "खाली ठाउँ"
+    "Correct to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सच्याएर %@ बनाउनुहोस्"
           }
         }
       }
     },
-    "Measuring…": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नाप्दै…"
+    "Delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेटाउनुहोस्"
           }
         }
       }
     },
-    "model was loaded before": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मोडेल पहिले नै लोड भएको थियो"
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भयो"
           }
         }
       }
     },
-    "cache file existed": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "क्यास फाइल पहिले नै थियो"
+    "Go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जानुहोस्"
           }
         }
       }
     },
-    "cache file written now": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "क्यास फाइल अहिले लेखियो"
+    "Letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षरहरू"
           }
         }
       }
     },
-    "Memory MB: now / peak / available": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मेमोरी MB: अहिले / सबैभन्दा बढी / बाँकी"
+    "New line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नयाँ लाइन"
           }
         }
       }
     },
-    "Before model": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मोडेल अघि"
+    "Next keyboard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अर्को किबोर्ड"
           }
         }
       }
     },
-    "Encoder ready": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इन्कोडर तयार"
+    "Numbers and signs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्क र चिह्न"
           }
         }
       }
     },
-    "Decoder ready": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "डिकोडर तयार"
+    "Search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोज्नुहोस्"
           }
         }
       }
     },
-    "First conversion": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पहिलो रूपान्तरण"
+    "Send" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पठाउनुहोस्"
           }
         }
       }
     },
-    "All runs": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबै पटकपछि"
+    "Space" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाली ठाउँ"
           }
         }
       }
     },
-    "Most after a conversion": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रूपान्तरणपछि सबैभन्दा बढी"
+    "Switch to English" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अङ्ग्रेजीमा जानुहोस्"
           }
         }
       }
     },
-    "Open + first conversion": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "खोल्न + पहिलो रूपान्तरण"
+    "Switch to Nepali" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नेपालीमा जानुहोस्"
           }
         }
       }
     },
-    "Median / 95th percentile": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मध्यिका / ९५औँ प्रतिशतक"
-          }
-        }
-      }
-    },
-    "Word, 8 letters, 50 runs": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "शब्द, ८ अक्षर, ५० पटक"
-          }
-        }
-      }
-    },
-    "Sentence, 40 letters, 20 runs": {
-      "localizations": {
-        "ne": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "वाक्य, ४० अक्षर, २० पटक"
+    "What you said: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तपाईंले भन्नुभएको: %@"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.1"
 }

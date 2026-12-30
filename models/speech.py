@@ -85,7 +85,9 @@ class Replay(torch.nn.Module):
                 self.fixed[name] = value
         self.outputs = [output.name for output in graph.output]
 
-    def forward(self, feats: torch.Tensor, offset: torch.Tensor, **caches: torch.Tensor) -> tuple[torch.Tensor, ...]:
+    def forward(
+        self, feats: torch.Tensor, offset: torch.Tensor, **caches: torch.Tensor
+    ) -> tuple[torch.Tensor, ...]:
         have = {"feats": feats, "offset": offset, **caches}
 
         def raw(name: str) -> np.ndarray | None:
@@ -102,7 +104,7 @@ class Replay(torch.nn.Module):
         return tuple(have[name] for name in self.outputs if name != "new_offset")
 
     @staticmethod
-    def run_one(kind, names, at, get, raw) -> torch.Tensor:  # noqa: ANN001, C901, PLR0911, PLR0912
+    def run_one(kind, names, at, get, raw) -> torch.Tensor:
         x = get(names[0])
         match kind:
             case "Add":
@@ -143,7 +145,9 @@ class Replay(torch.nn.Module):
                     x = x.narrow(axis, start, end - start)
                 return x
             case "LayerNormalization":
-                return torch.nn.functional.layer_norm(x, x.shape[-1:], get(names[1]), get(names[2]), at["epsilon"])
+                return torch.nn.functional.layer_norm(
+                    x, x.shape[-1:], get(names[1]), get(names[2]), at["epsilon"]
+                )
             case "Conv":
                 pads = at["pads"]
                 assert pads[0] == pads[1] and len(at["kernel_shape"]) == 1

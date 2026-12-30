@@ -1,7 +1,7 @@
 [project]
-name = "keyboard-fit-model"
+name = "akshar-models"
 version = "0.0.0"
-description = "Makes the stand-in conversion model that the test keyboards load"
+description = "Makes the model files that the Akshar keyboards load"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "ai-edge-litert==2.5.0",

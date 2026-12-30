@@ -1,6 +1,6 @@
 import Foundation
 
-/// Turns typed letters into the model's guesses, following the steps in the experiment's README.
+/// Turns typed letters into the model's guesses. `docs/keyboard-fit.md` tells the steps. Not thread safe.
 final class Converter {
     static let longest = 64
     static let width = 4
@@ -21,8 +21,8 @@ final class Converter {
     private var past = [Float](repeating: 0, count: layers * 2 * width * block)
     private var scratch = [Float](repeating: 0, count: width * block)
 
-    /// `resources` holds the two models and the two letter lists. `onStage` is called after each model is ready.
-    init(resources: URL, configuration: Configuration, caches: URL, onStage: (String) -> Void = { _ in }) throws {
+    /// `resources` holds the two models and the two letter lists. `caches` is for the packed weights.
+    init(resources: URL, caches: URL) throws {
         func lines(_ name: String) throws -> [String] {
             try String(contentsOf: resources.appending(path: name), encoding: .utf8)
                 .split(separator: "\n").map(String.init)
@@ -34,36 +34,24 @@ final class Converter {
         )
         target = try lines("target.txt")
 
-        func model(_ name: String) throws -> LiteRTModel {
-            let file = resources.appending(path: "\(name).tflite")
-            let model = try LiteRTModel(
-                file: file,
-                threads: configuration.threads,
-                weightCache: configuration.weightCache ? try WeightCache.file(for: file, in: caches) : nil
-            )
-            onStage(name)
-            return model
-        }
-        encoder = try model("encoder")
-        decoder = try model("decoder")
+        encoder = try LiteRTModel("encoder", in: resources, caches: caches)
+        decoder = try LiteRTModel("decoder", in: resources, caches: caches)
     }
 
-    /// The best guesses for a word, or nil if the task was cancelled on the way.
-    func guesses(for word: String) throws -> [String]? {
-        // Random weights rarely write the end id, so typing is cut off well before the model's limit.
-        let steps = min(Self.longest, 2 * word.count + 4)
-        guard let beam = try search(word, steps: steps, ignoringEnd: false) else { return nil }
+    /// Up to four guesses with their log scores, best first, or nil if the task was cancelled on the way.
+    func guesses(for word: String) throws -> [Guess]? {
+        guard let beam = try search(word.lowercased()) else { return nil }
         var seen = Set<String>()
         return beam.guesses
             .map { guess in
-                guess.letters.filter { $0 > Beam.unknown }.map { target[Int($0)] }.joined()
+                let letters = guess.letters.filter { $0 > Beam.unknown }.map { target[Int($0)] }
+                return Guess(text: letters.joined(), score: guess.total)
             }
-            .filter { !$0.isEmpty && seen.insert($0).inserted }
+            .filter { !$0.text.isEmpty && seen.insert($0.text).inserted }
     }
 
     /// Runs the encoder once and the decoder once for each letter written.
-    @discardableResult
-    func search(_ word: String, steps: Int, ignoringEnd: Bool) throws -> Beam? {
+    private func search(_ word: String) throws -> Beam? {
         if Task.isCancelled { return nil }
         var letters = word.prefix(Self.longest - 1).map { source[$0] ?? Beam.unknown }
         letters.append(Beam.end)
@@ -88,7 +76,7 @@ final class Converter {
         pastMask[Self.longest] = 0
         var beam = Beam(width: Self.width)
 
-        for step in 0..<min(steps, Self.longest) {
+        for step in 0..<Self.longest {
             if Task.isCancelled { return nil }
             // The arena may reuse an input's memory during a run, so every input is written each time.
             try beam.guesses.map(\.last).withUnsafeBufferPointer { try write($0, to: letter) }
@@ -101,7 +89,7 @@ final class Converter {
 
             let scores = read(try decoder.output(shape: [Self.width, target.count]))
             keep(read(try decoder.output(shape: [Self.layers, 2, Self.width, Self.heads, 1, Self.side])), at: step)
-            let parents = beam.step(scores: scores, letterCount: target.count, ignoringEnd: ignoringEnd)
+            let parents = beam.step(scores: scores, letterCount: target.count)
             pastMask[step] = 0
             follow(parents, written: step + 1)
             if beam.isFinished { break }

@@ -82,14 +82,18 @@ def export(source: Path, out: Path) -> None:
     after = np.repeat(np.arange(len(old.pair_after)), np.diff(old.pair_start))
     first, second = new[old.pair_after[after]], new[old.pair_word]
     keep = (first >= 0) & (second >= 0) & (old.pair_count >= SEEN)
-    pairs = followers(first[keep], second[keep], old.pair_count[keep], old.pair_total[after][keep], old.discount)
+    pairs = followers(
+        first[keep], second[keep], old.pair_count[keep], old.pair_total[after][keep], old.discount
+    )
 
     after = np.repeat(np.arange(len(old.triple_after)), np.diff(old.triple_start))
     key = old.triple_after[after]
     zeroth, first, second = new[key // len(new)], new[key % len(new)], new[old.triple_word]
     keep = (zeroth >= 0) & (first >= 0) & (second >= 0) & (old.triple_count >= SEEN)
     key = (zeroth * 65536 + first)[keep]
-    triples = followers(key, second[keep], old.triple_count[keep], old.triple_total[after][keep], old.discount)
+    triples = followers(
+        key, second[keep], old.triple_count[keep], old.triple_total[after][keep], old.discount
+    )
 
     text = [word.encode() for word in words]
     tables = [

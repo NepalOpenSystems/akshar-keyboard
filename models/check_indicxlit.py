@@ -1,6 +1,6 @@
 """Checks that one byte per weight writes the same words as IndicXlit at full precision.
 
-Usage: check_indicxlit.py INDICXLIT_ZIP, after make_model.py INDICXLIT_ZIP
+Usage: check_indicxlit.py INDICXLIT_ZIP, after make.py --indicxlit INDICXLIT_ZIP
 """
 
 import sys
@@ -11,7 +11,7 @@ import torch
 
 import indicxlit
 from convert import Converter
-from make_model import WORDS
+from make import WORDS
 
 
 class Exact:

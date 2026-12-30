@@ -17,21 +17,24 @@ final class LiteRTModel {
     private var interpreter: OpaquePointer?
     private var runner: OpaquePointer?
 
-    init(file: URL, threads: Int, weightCache: URL?) throws {
+    /// A second thread did not make any of our models faster.
+    init(_ name: String, in resources: URL, caches: URL) throws {
+        let file = resources.appending(path: "\(name).tflite")
         model = TfLiteModelCreateFromFile(file.path)
         guard model != nil else { throw LiteRTError(description: "cannot open \(file.lastPathComponent)") }
 
         var xnnpack = TfLiteXNNPackDelegateOptionsDefault()
-        xnnpack.num_threads = Int32(threads)
-        if let weightCache {
-            cachePath = strdup(weightCache.path)
+        xnnpack.num_threads = 1
+        // Packed weights in a file are clean memory, which iOS does not count against a keyboard.
+        if let weights = try? WeightCache.file(for: file, in: caches) {
+            cachePath = strdup(weights.path)
             xnnpack.weight_cache_file_path = UnsafePointer(cachePath)
         }
         delegate = TfLiteXNNPackDelegateCreate(&xnnpack)
 
         let options = TfLiteInterpreterOptionsCreate()
         defer { TfLiteInterpreterOptionsDelete(options) }
-        TfLiteInterpreterOptionsSetNumThreads(options, Int32(threads))
+        TfLiteInterpreterOptionsSetNumThreads(options, 1)
         TfLiteInterpreterOptionsAddDelegate(options, delegate)
         interpreter = TfLiteInterpreterCreate(model, options)
         guard interpreter != nil else { throw LiteRTError(description: "cannot create the interpreter") }
@@ -52,6 +55,13 @@ final class LiteRTModel {
     func input(_ name: String) throws -> UnsafeMutablePointer<TfLiteTensor> {
         guard let tensor = TfLiteSignatureRunnerGetInputTensor(runner, name) else {
             throw LiteRTError(description: "no input named \(name)")
+        }
+        return tensor
+    }
+
+    func output(_ index: Int) throws -> UnsafePointer<TfLiteTensor> {
+        guard let tensor = TfLiteSignatureRunnerGetOutputTensor(runner, "output_\(index)") else {
+            throw LiteRTError(description: "no output \(index)")
         }
         return tensor
     }

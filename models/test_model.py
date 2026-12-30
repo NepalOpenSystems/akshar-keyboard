@@ -7,7 +7,7 @@ import pytest
 import torch
 from ai_edge_litert.interpreter import Interpreter
 
-from make_model import examples, export, random_model
+from make import examples, export_typing, random_model
 from xlit import Shape
 
 HIDDEN = -1e4
@@ -16,7 +16,7 @@ HIDDEN = -1e4
 @pytest.fixture(scope="session")
 def out(tmp_path_factory: pytest.TempPathFactory) -> Path:
     out = tmp_path_factory.mktemp("model")
-    export(out)
+    export_typing(out)
     return out
 
 

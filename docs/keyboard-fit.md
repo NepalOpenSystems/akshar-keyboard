@@ -1,31 +1,12 @@
 # Does a conversion model fit inside a keyboard?
 
-A throwaway test, not the start of the app. It puts a model that turns English letters into Nepali inside a bare
-keyboard on Android and iPhone, and measures memory and speed there.
+The first test, from before there was an app. Its code is gone, but both keyboards still convert words the way it is
+written here. It put a model that turns English letters into Nepali inside a bare keyboard on Android and iPhone, and
+measured memory and speed there.
 
 The model has the shape of [IndicXlit](https://github.com/AI4Bharat/IndicXlit) (6 layers each way, 256 wide, 11 million
-weights, one byte each). It can be made with random weights, which is enough for memory and speed, or with IndicXlit's
-own, which write real Nepali. IndicXlit is here only to compare against.
-
-## Make the model first
-
-```bash
-cd model && uv run make_model.py && uv run pytest
-```
-
-This writes `model/out/`, which both keyboards copy in when they build. It is not committed. The words that come out
-mean nothing, as the weights are random.
-
-For real words, download `indicxlit-en-indic-v1.0.zip` (127 MB, MIT licence) from IndicXlit's releases on GitHub:
-
-```bash
-cd model && uv run make_model.py path/to/indicxlit-en-indic-v1.0.zip
-uv run convert.py namaste kathmandu
-uv run check_indicxlit.py path/to/indicxlit-en-indic-v1.0.zip
-```
-
-The last line compares one byte per weight with full precision, on the 125 words in `words.txt`. The first guess was the
-same for all 125, and all four guesses for 117. That shows what shrinking costs, not how often IndicXlit is right.
+weights, one byte each). [models](../models/README.md) makes it. One byte per weight and full precision gave the same
+first guess for all 125 words in `words.txt`, and the same four guesses for 117.
 
 ## How a word is converted
 
@@ -89,30 +70,11 @@ What this does not say:
 
 - **Nothing here ran on a real phone.** The simulator does not enforce the iPhone's limit, and both ran at a Mac's speed.
 - On Android, asking for 2 threads started no extra thread, so its numbers are for one thread only.
-- Nothing handles a damaged packed-weights file yet.
-- How good the words are. That needs a scored test set.
+- What happens with a damaged packed-weights file. The iPhone app's tests check that now.
+- How good the words are. The [benchmark](../benchmark/README.md) measures that.
 
 Two mistakes to avoid in the app, as both gave wrong words without any error:
 
 - **Starting the decoder from the start id.** It starts from the end id. The iPhone test now compares its words with
   `convert.py`'s.
 - **Reusing packed weights after the model changes.** XNNPACK does not notice, so the file's name holds the model's digest.
-
-## Run it
-
-Android, with the emulator or a phone connected:
-
-```bash
-cd android && ./gradlew spotlessCheck testDebugUnitTest lintRelease assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
-```
-
-iPhone, with Xcode 27.3:
-
-```bash
-cd ios && xcodebuild -project AksharFit.xcodeproj -scheme AksharFit -configuration Release \
-  -derivedDataPath build/dd -destination 'generic/platform=iOS Simulator' build
-```
-
-Turn the keyboard on in the phone's settings, open the Akshar Fit app and press **Measure**. On iPhone, the bottom left
-key picks the setup first. Close the keyboard's process between runs for clean numbers.

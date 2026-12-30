@@ -45,7 +45,7 @@ fn is_we(wrong: &str, right: &str) -> bool {
     wrong.ends_with('ौ') && right.strip_suffix('ँ') == Some(wrong)
 }
 
-/// The right spelling of one word. Names may choose between ब and व, so बिपिन stays बिपिन.
+/// The right spelling of one word. Names may choose between ब and व, so बिमल stays बिमल.
 pub fn correct(word: String) -> String {
     const YOU: [&str; 4] = ["तपाईँ", "तपाइँ", "तपाइं", "तपाइ"];
     if let Some(rest) = YOU.iter().find_map(|you| word.strip_prefix(you)) {

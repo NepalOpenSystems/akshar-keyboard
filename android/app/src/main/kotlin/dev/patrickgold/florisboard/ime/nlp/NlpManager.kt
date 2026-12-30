@@ -104,7 +104,10 @@ class NlpManager(context: Context) {
         prefs.emoji.suggestionEnabled.asFlow().collectLatestIn(scope) {
             assembleCandidates()
         }
+        var last = subtypeManager.activeSubtype
         subtypeManager.activeSubtypeFlow.collectLatestIn(scope) { subtype ->
+            if (subtype != last) nepali.keep(editorInstance.activeContent)
+            last = subtype
             preload(subtype)
         }
     }

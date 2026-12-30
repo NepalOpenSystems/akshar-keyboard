@@ -24,9 +24,9 @@ struct Beam {
 
     /// Keeps the best totals over all guesses and letters.
     ///
-    /// `scores` holds one row of `letterCount` log probabilities for each guess. With `ignoringEnd` the end id
-    /// is a letter like any other. Returns, for each new guess, the old guess it grew from.
-    mutating func step(scores: UnsafeBufferPointer<Float>, letterCount: Int, ignoringEnd: Bool = false) -> [Int] {
+    /// `scores` holds one row of `letterCount` log probabilities for each guess. Returns, for each new guess, the old
+    /// guess it grew from.
+    mutating func step(scores: UnsafeBufferPointer<Float>, letterCount: Int) -> [Int] {
         let width = guesses.count
         var best: [(total: Float, parent: Int, letter: Int32?)] = []
         best.reserveCapacity(width + 1)
@@ -56,7 +56,7 @@ struct Beam {
             var guess = old[candidate.parent]
             guess.total = candidate.total
             if let letter = candidate.letter {
-                if letter == Self.end, !ignoringEnd {
+                if letter == Self.end {
                     guess.isFinished = true
                 } else {
                     guess.letters.append(letter)

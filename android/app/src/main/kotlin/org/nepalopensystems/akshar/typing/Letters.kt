@@ -7,7 +7,7 @@ class Letters(
 ) {
     private val ids = source.withIndex().associate { (id, letter) -> letter to id }
 
-    /** The typed letters, then the end id, then padding up to [length]. */
+    /** The typed letters, which the model only knows as small ones, then the end id, then padding up to [length]. */
     fun encode(
         word: String,
         length: Int,
@@ -15,7 +15,7 @@ class Letters(
         val typed = word.take(length - 1)
         return IntArray(length) { i ->
             when {
-                i < typed.length -> ids[typed[i].toString()] ?: UNKNOWN
+                i < typed.length -> ids[typed[i].lowercase()] ?: UNKNOWN
                 i == typed.length -> END
                 else -> PADDING
             }

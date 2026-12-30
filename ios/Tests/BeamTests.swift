@@ -2,9 +2,9 @@ import Testing
 
 /// Five letters: the four special ids and one more, so ids 2 (end) and 4 can be told apart.
 struct BeamTests {
-    private func step(_ beam: inout Beam, _ rows: [[Float]], ignoringEnd: Bool = false) -> [Int] {
+    private func step(_ beam: inout Beam, _ rows: [[Float]]) -> [Int] {
         rows.flatMap(\.self).withUnsafeBufferPointer {
-            beam.step(scores: $0, letterCount: rows[0].count, ignoringEnd: ignoringEnd)
+            beam.step(scores: $0, letterCount: rows[0].count)
         }
     }
 
@@ -39,19 +39,5 @@ struct BeamTests {
         #expect(beam.guesses.map(\.total) == [-1, -5])
         #expect(beam.guesses.map(\.letters) == [[], [4]])
         #expect(beam.isFinished)
-    }
-
-    @Test func endCanBeIgnored() {
-        var beam = Beam(width: 2)
-        _ = step(&beam, [[-100, -100, -1, -100, -2], never], ignoringEnd: true)
-        #expect(beam.guesses.map(\.letters) == [[2], [4]])
-        #expect(!beam.isFinished)
-    }
-
-    @Test func spread() {
-        let spread = Spread((1...50).map(Double.init))
-        #expect(spread.median == 25.5)
-        #expect(spread.p95 == 48)
-        #expect(Spread((1...20).map(Double.init)).p95 == 19)
     }
 }

@@ -54,6 +54,14 @@ class NepaliProvider(
     @Volatile
     private var answer: Answer? = null
 
+    /** An English word that was there when the language changed. It stays English. */
+    @Volatile
+    private var kept: Writing? = null
+
+    fun keep(content: EditorContent) {
+        kept = Writing.at(content.textBeforeSelection)
+    }
+
     override val providerId = ID
 
     override val forcesSuggestionOn = true
@@ -89,7 +97,8 @@ class NepaliProvider(
             } ?: return emptyList()
         val words = engine.convert(writing.before, writing.word, guesses, LIMIT)
         answer = Answer(writing, words)
-        return words.mapIndexed { i, word -> word(word).copy(isEligibleForAutoCommit = i == 0) } + word(writing.word)
+        val ends = if (writing == kept) -1 else 0
+        return words.mapIndexed { i, word -> word(word).copy(isEligibleForAutoCommit = i == ends) } + word(writing.word)
     }
 
     /**
@@ -101,7 +110,7 @@ class NepaliProvider(
     fun settle(content: EditorContent): SuggestionCandidate? {
         if (!content.composing.isValid) return null
         val writing = Writing.at(content.textBeforeSelection)
-        if (!writing.isEnglish) return null
+        if (!writing.isEnglish || writing == kept) return null
         val ready = answer?.takeIf { it.writing == writing }?.words
         val words =
             ready ?: runBlocking {
